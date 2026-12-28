@@ -107,3 +107,7 @@ nav a.here{text-decoration:underline;text-decoration-thickness:3px;text-underlin
 @media(max-width:760px){.hero .copy{display:contents}.hero h1{order:0;padding:116px 16px 0;font-size:clamp(25px,7.4vw,34px);max-width:13em}.hero #hero3d{order:1;height:clamp(300px,45svh,440px);margin-top:calc(14vw + 10px)}.hero .copy p{order:2;margin:16px 16px 0;font-size:18px}.hero .copy .row{pointer-events:auto}.hero .idea{order:3;margin-top:24px}.hero .ticker{order:4}.word{top:226px;font-size:12.6vw}.hero .burst{display:none}}
 .hero .copy .btn{text-shadow:none}
 .word span{display:inline-block}.word.split{height:1.1em;margin-top:.1em;transform:none;text-shadow:0 2px 20px #3a1a0080;-webkit-mask:none;mask:none}.word.split span{position:absolute;top:0}.word.split span:first-child{right:var(--l)}.word.split span:last-child{left:var(--r)}
+/* Pictures on the shop ideas */
+.boards.pics li{background:#fff;color:var(--g);padding:0 0 22px;overflow:hidden}.boards.pics svg{display:block;width:100%;height:auto;margin-bottom:18px;border-bottom:3px solid var(--g);stroke:#16233f;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;font-family:var(--d)}.boards.pics h3,.boards.pics h4,.boards.pics p{padding-inline:24px}
+.boards.pics li:nth-child(3n+2){background:#ffe9a8}.boards.pics li:nth-child(4n+3){background:var(--b);color:#fff}
+.eco{margin-top:64px;scroll-margin-top:110px}.eco>h3{font:400 clamp(24px,2.6vw,34px)/1.15 var(--d);margin:0 0 8px}.eco h4{font:400 20px/1.2 var(--d);margin:0 0 4px}.eco .boards.pics li:nth-child(n){background:#e3f4e2;color:var(--g)}
