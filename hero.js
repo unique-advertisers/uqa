@@ -4,8 +4,14 @@ const DIR = 'kukur/', V = '?v=1', NY = 19, NP = 5, SY = .094, SP = .17, pics = {
 const has = n => pics[n]?.img, hn = (j, i) => `h${j}-${String(i).padStart(2, '0')}`, two = i => String(i).padStart(2, '0');
 const c = document.createElement('canvas'), q = c.getContext('2d'); el.append(c);
 let W = 1, H = 1, D = 1, S = 1, X = 0, Y = 0, on = true;
-const fit = () => { W = el.clientWidth; H = el.clientHeight; D = Math.min(devicePixelRatio || 1, 2); c.width = W * D; c.height = H * D; const wide = W > 760, top = wide ? 74 : 0; S = Math.min((H - top) / 1.135, wide ? W * .62 : W * 1.02); X = W * (wide ? (W < 1000 ? .6 : .555) : .5) - S / 2; Y = H - S * 1.165; hero.style.setProperty('--cx', X + S / 2 + 'px'); };
-new ResizeObserver(fit).observe(el); fit(); new IntersectionObserver(e => on = e[0].isIntersecting).observe(el);
+// BENGALURU stays readable: whole when it clears his head, otherwise parted around him
+const wd = hero.querySelector('.word'), [wa, wb] = wd.children, word = wide => {
+  wd.classList.remove('split'); wd.style.fontSize = ''; if (!wide || wd.offsetTop + wd.offsetHeight * .9 < Y + S * .02) return;
+  const px = parseFloat(getComputedStyle(wd).fontSize), l = X + S * .19, r = X + S * .85, pad = W * .02, f = Math.min(px, px * (l - pad) / wa.offsetWidth, px * (W - r - pad) / wb.offsetWidth);
+  wd.style.fontSize = f + 'px'; wd.style.setProperty('--l', W - l + 'px'); wd.style.setProperty('--r', r + 'px'); wd.classList.add('split');
+};
+const fit = () => { W = el.clientWidth; H = el.clientHeight; D = Math.min(devicePixelRatio || 1, 2); c.width = W * D; c.height = H * D; const wide = W > 760, top = wide ? 74 : 0; S = Math.min((H - top) / 1.135, wide ? W * .62 : W * 1.02); X = W * (wide ? (W < 1000 ? .6 : .555) : .5) - S / 2; Y = H - S * 1.165; hero.style.setProperty('--cx', X + S / 2 + 'px'); word(wide); };
+new ResizeObserver(fit).observe(el); document.fonts?.ready.then(fit); fit(); new IntersectionObserver(e => on = e[0].isIntersecting).observe(el);
 const put = (n, x, y, w, h, a = 1) => { const i = has(n); if (!i) return false; q.globalAlpha = a; q.drawImage(i, x * S, y * S, w * S, h * S); q.globalAlpha = 1; return true; };
 
 const P = { x: 0, y: 0 }; let yaw = 0, pitch = 0, last = -9, lap = 0, cool = -9e9, paused = still, speed = 0, shown = '', t = 0, before = 0, cur = null, old = null, mixA = 1, bark = -9e9, wag = 0;
