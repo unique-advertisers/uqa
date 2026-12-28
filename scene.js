@@ -7,7 +7,7 @@ const toon = (color, o = {}) => new T.MeshToonMaterial({ color, gradientMap: gra
 
 
 /* Kukur's pictures: rendered ahead of time with real fur, so every part of the site shows the same dog. */
-const load = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Picture missing: ' + n)); i.src = `kukur/${n}.webp?v=1`; });
+const load = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Picture missing: ' + n)); i.src = `kukur/${n}.webp?v=${n === 'walk' ? 2 : 1}`; });
 const bk = { t: -9 }; addEventListener('kukur-bark', () => bk.t = performance.now() / 1000); const barking = () => { const b = performance.now() / 1000 - bk.t; return b < .7 ? Math.abs(Math.sin(b * 9)) : 0; };
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const INK = toon('#16233f'), RED = toon('#e0364c'), YEL = toon('#ffc629'), WH = toon('#ffffff'), LINE = ink(.016), THIN = ink(.007);
@@ -41,7 +41,7 @@ const run = (el, S, size, tick) => {
 /* The lower scenes are built only when the visitor gets close to them. */
 const near = (id, make) => { const o = new IntersectionObserver(e => { if (!e.some(x => x.isIntersecting)) return; o.disconnect(); Promise.resolve().then(make).catch(e => console.warn('3D scene unavailable: ' + id, e)); }, { rootMargin: '900px' }); o.observe(document.getElementById(id)); };
 
-load('walk').then(i => { const cut = k => { const c = document.createElement('canvas'); c.width = c.height = 260; c.getContext('2d').drawImage(i, k * 260, 0, 260, 260, 0, 0, 260, 260); return c; }, a = Array.from({ length: 14 }, (_, k) => cut(k)); window.kukurSprites = { walk: a.slice(0, 12), bark: a.slice(12) }; }).catch(e => console.warn('Walking Kukur unavailable', e));
+load('walk').then(i => { const cut = k => { const c = document.createElement('canvas'); c.width = c.height = 260; c.getContext('2d').drawImage(i, k * 260, 0, 260, 260, 0, 0, 260, 260); return c; }, a = Array.from({ length: 26 }, (_, k) => cut(k)); window.kukurSprites = { walk: a.slice(0, 24), bark: a.slice(24) }; }).catch(e => console.warn('Walking Kukur unavailable', e));
 
 near('stage', () => { /* Street */
   const el = document.getElementById('stage'), S = stage(el, 32), A = auto(), ride = new T.Group(); ride.add(A.g); S.s.add(ride); ride.rotation.y = -.42;

@@ -36,7 +36,7 @@ const line = h => { const r = document.createRange(); r.selectNodeContents(h); c
 let pic; const paintWalker = t => { // swap the drawn dog for the 3D one when it is ready
   const s = window.kukurSprites; if (!s) return;
   if (!pic) { pic = document.createElement('canvas'); pic.width = pic.height = 260; W.querySelector('svg').replaceWith(pic); W.classList.add('real'); }
-  const barking = W.classList.contains('bark'), f = barking ? s.bark[Math.floor(t / 110) % 2] : s.walk[still || hop ? 2 : Math.floor(t / 62) % 12], q = pic.getContext('2d');
+  const barking = W.classList.contains('bark'), f = barking ? s.bark[Math.floor(t / 110) % 2] : s.walk[still || hop ? 4 : Math.floor(t / 31) % 24], q = pic.getContext('2d');
   q.clearRect(0, 0, 260, 260); q.drawImage(f, 0, 0);
 };
 const step = t => {
