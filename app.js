@@ -8,13 +8,13 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 /* Bark: one real Shih Tzu bark, "Tiny Dog Bark" by qubodup, freesound.org/s/813120 (Creative Commons 0). Loaded the first time it is needed. */
 let ac, sound = false, clip, busy = false, lastBark = -1e9;
 const woof = async loud => {
-  if (busy || (!loud && performance.now() - lastBark < 30000)) return; // never cut a bark off; on his own he is heard at most every 30 seconds
-  busy = true; lastBark = performance.now(); setTimeout(() => { busy = false; }, 600);
+  if (busy || (!loud && performance.now() - lastBark < 15000)) return; // never cut a bark off; on his own he waits 15 seconds
+  busy = true; lastBark = performance.now(); setTimeout(() => { busy = false; }, loud ? 1100 : 600);
   ac ??= new (window.AudioContext || webkitAudioContext)(); const ready = ac.resume();
   clip ??= fetch('kukur/bark.mp3').then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no)));
   const b = await clip; await ready;
-  const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = b; g.gain.value = loud ? .5 : .25;
-  n.connect(g).connect(ac.destination); n.start(ac.currentTime + .05); // a moment for the speaker to wake, so the start is not clipped
+  const g = ac.createGain(), t = ac.currentTime + .05; g.gain.value = loud ? .5 : .25; g.connect(ac.destination); // .05: a moment for the speaker to wake, so the start is not clipped
+  for (const wait of loud ? [0, .6] : [0]) { const n = ac.createBufferSource(); n.buffer = b; n.connect(g); n.start(t + wait); } // a tap gives two unhurried barks
 };
 const W = $('walker'); let barkT;
 const bark = loud => {
@@ -25,7 +25,8 @@ const bark = loud => {
 addEventListener('kukur-caught', () => bark(false));
 for (const id of ['walker', 'heroBark', 'hero3d', 'studio']) $(id)?.addEventListener('click', () => bark(true));
 if ($('sound')) $('sound').onclick = e => { sound = !sound; e.target.setAttribute('aria-pressed', sound); e.target.textContent = 'Bark sound: ' + (sound ? 'on' : 'off'); if (sound) bark(true); };
-setInterval(() => { if (!document.hidden && !still) bark(false); }, 9000);
+let autoAt = performance.now(); // Kukur barks by himself 15 seconds after his last bark
+setInterval(() => { const now = performance.now(); if (document.hidden || still || now - Math.max(lastBark, autoAt) < 15000) return; autoAt = now; bark(false); }, 500);
 
 /* Kukur walks along the first line of whichever heading is in view. */
 const heads = [...document.querySelectorAll('[data-walk]')];
