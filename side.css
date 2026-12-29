@@ -24,3 +24,6 @@ header .row2{display:flex!important;order:9;flex:0 0 calc(100% + 32px);width:aut
 /* Icons at the bottom of the page */
 footer a.ico{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}footer a.ico svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--y,#ffc629);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.foot a[href^=tel],.foot a[href^=mailto]{min-height:36px}.rfoot a.ico{gap:5px}.rfoot a.ico svg{width:18px;height:18px}
 @media print{footer a.ico svg{stroke:currentColor}}
+/* Log in, always in view at the top */
+header .login{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:4px 18px;border:2px solid #ffffff8c;border-radius:99px;color:#fff;font-weight:700;text-decoration:none}header .login:hover{background:#fff;color:var(--g)}
+@media(min-width:1101px) and (max-width:1240px){header .login{padding-inline:12px}}@media(max-width:1100px){header .login{margin-left:auto;min-height:44px}}@media print{header .login{display:none}}footer .small a.ico{margin-left:14px}

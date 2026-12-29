@@ -8,12 +8,14 @@
     gift: '<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C9 7 7.500 5.500 8.500 4.300 9.500 3 12 4 12 7c0-3 2.500-4 3.500-2.700C16.500 5.500 15 7 12 7z"/>', star: '<path d="m12 4 2.400 5 5.600.7-4.100 3.800 1.100 5.500-5-2.700L7 19l1.100-5.500L4 9.700 9.600 9z"/>', steps: '<path d="M4 19h5v-5h5V9h6"/>', leaf: '<path d="M5 19C5 9 11 5 20 5c0 9-4 14-11 14-1.500 0-3-.5-4-1.500M5 19c2-4 5-7 9-9"/>',
     shop: '<path d="M5 11v9h14v-9M3.500 9 5 4h14l1.500 5a2.800 2.800 0 0 1-5.600 0 2.900 2.900 0 0 1-5.800 0 2.800 2.800 0 0 1-5.600 0zM10 20v-5h4v5"/>', rocket: '<path d="M9 15c0-6 3-10 9.500-10.500C18 11 15 14.500 9 15zM9 15l-3-1 2.500-4M9 15l1 3 4-2.500M5 19l2-2"/>', code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.500 5.500l-3 13"/>', city: '<path d="M4 20V8h6v12M10 20V4h9v16M3 20h18M7 11.500v.1M7 15v.1M13 8v.1M16 8v.1M13 12v.1M16 12v.1M13 16v.1M16 16v.1"/>'
   };
+  /* Login lives on Cloudflare, because GitHub can only show pages */
+  const CLOUD = 'https://uqa.uqa-chat.workers.dev', here = location.origin === CLOUD, LOGIN = here ? 'account.html' : CLOUD + '/account', PRIVACY = here ? 'privacy.html' : CLOUD + '/privacy';
   const LIST = [
     ['Home', 'index.html', 'home'],
     ['About UQA', 'about', [['What we are', 'index.html#are', 'id'], ['What we do', 'index.html#do', 'horn'], ['Our 4 ad channels', 'index.html#channels', 'four'], ['What we give you', 'index.html#give', 'gift'], ['Why choose UQA', 'index.html#why', 'star'], ['How it works', 'index.html#how', 'steps'], ['Environment-friendly ads', 'index.html#eco', 'leaf']]],
     ['Who we help', 'people', [['All business sizes', 'who-we-help.html', 'people'], ['Local shops', 'who-we-help.html#shops', 'shop'], ['Startups', 'who-we-help.html#startups', 'rocket'], ['IT firms', 'who-we-help.html#it', 'code'], ['Big companies', 'who-we-help.html#big', 'city']]],
     ['Avatars', 'face', [['Create your own avatar', 'index.html#create', 'brush'], ['Dress Kukur', 'index.html#avatars', 'face'], ['Avatars in the street', 'index.html#street', 'walk']]],
-    ['My advertisement', 'report.html', 'chart'], ['Questions', 'questions.html', 'ask'], ['Contact', 'index.html#contact-us', 'phone']
+    ['My advertisement', 'report.html', 'chart'], ['Questions', 'questions.html', 'ask'], ['Contact', 'index.html#contact-us', 'phone'], ['Log in', LOGIN, 'id']
   ];
   const page = location.pathname.split('/').pop().replace(/(\.html)?$/, '.html').replace(/^\.html$/, 'index.html'), root = document.documentElement, btn = document.getElementById('menuBtn');
   const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -29,8 +31,11 @@
   document.querySelector('header').append(row); { const on = row.querySelector('[aria-current]'); if (on) row.scrollLeft = on.offsetLeft - 16; }
 
   /* Small icons on the links at the bottom of every page */
+  { const f = document.querySelector('footer .links') || document.querySelector('footer .small'); if (f && !f.querySelector('a[href^="account"]')) for (const [t, h] of [['Log in', LOGIN], ['Privacy', PRIVACY]]) { const a = document.createElement('a'); a.href = h; a.textContent = t; f.append(' ', a); } }
   const FOOT = { 'index.html': 'home', 'who-we-help.html': 'people', 'report.html': 'chart', 'questions.html': 'ask', 'account.html': 'id', 'privacy.html': 'lock' };
-  document.querySelectorAll('footer a').forEach(a => { const h = a.getAttribute('href'), n = h.startsWith('tel:') ? 'phone' : h.startsWith('mailto:') ? 'mail' : FOOT[h]; if (n) { a.classList.add('ico'); a.insertAdjacentHTML('afterbegin', svg(n)); } });
+  document.querySelectorAll('footer a').forEach(a => { const h = a.getAttribute('href'), n = h.startsWith('tel:') ? 'phone' : h.startsWith('mailto:') ? 'mail' : FOOT[h] || (h === LOGIN ? 'id' : h === PRIVACY ? 'lock' : ''); if (n) { a.classList.add('ico'); a.insertAdjacentHTML('afterbegin', svg(n)); } });
+
+  if (page !== 'account.html') { const a = document.createElement('a'); a.className = 'login'; a.href = LOGIN; a.textContent = 'Log in'; const b = document.querySelector('header > .btn'); if (b) b.before(a); else row.before(a); }
 
   const quick = matchMedia('(prefers-reduced-motion:reduce)');
   const fold = (g, open) => { g.classList.toggle('shown', open); g.firstElementChild.setAttribute('aria-expanded', open); g.lastElementChild.inert = !open; };
