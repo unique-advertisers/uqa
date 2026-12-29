@@ -192,5 +192,5 @@ document.querySelectorAll('main > section[id]').forEach(s => gspot.observe(s));
 
 /* A link to a section (from another page or shared) lands on it once the page has settled */
 { let moved = false; for (const n of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(n, () => moved = true, { once: true, passive: true });
-  const land = () => { const id = location.hash.slice(1); if (id && !moved) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }); };
+  const land = () => { const id = location.hash.slice(1); if (id && !moved) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }); document.documentElement.classList.add('smooth'); }; // smooth scrolling starts only now, so the two never overlap
   addEventListener('load', () => (document.fonts?.ready ?? Promise.resolve()).then(() => setTimeout(land, 60))); }
