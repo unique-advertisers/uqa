@@ -189,9 +189,11 @@ document.querySelectorAll('main > section[id]').forEach(s => gspot.observe(s));
   pics.forEach(p => io.observe(p));
   if (b) b.onclick = () => { const off = document.body.classList.toggle('still'); b.setAttribute('aria-pressed', off); b.textContent = off ? 'Play pictures' : 'Pause pictures'; }; }
 
-/* A link to a section (from another page or shared) lands on it once the page has settled */
+/* A link to a section (from another page or shared) lands on it once the page has settled. A refresh always starts at the top. */
+const refreshed = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+if (refreshed) { history.scrollRestoration = 'manual'; if (location.hash) history.replaceState(null, '', location.pathname + location.search); scrollTo({ top: 0, behavior: 'instant' }); }
 { let moved = false; for (const n of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(n, () => moved = true, { once: true, passive: true });
-  const land = () => { const id = location.hash.slice(1); if (id && !moved) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }); document.documentElement.classList.add('smooth'); }; // smooth scrolling starts only now, so the two never overlap
+  const land = () => { const id = location.hash.slice(1); if (refreshed && !moved) scrollTo({ top: 0, behavior: 'instant' }); else if (id && !moved) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }); document.documentElement.classList.add('smooth'); }; // smooth scrolling starts only now, so the two never overlap
   addEventListener('load', () => (document.fonts?.ready ?? Promise.resolve()).then(() => setTimeout(land, 60))); }
 
 /* Bark sound sits in the "Kukur is watching" box; small screens have no box, so it joins the buttons under the headline */
