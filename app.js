@@ -1,5 +1,5 @@
 // Add your public contact details here. Leave blank to hide the button.
-const CONTACT = { whatsapp: '', phone: '+917518987201', email: 'nikhil3nika@gmail.com' }; // whatsapp: country code and number, digits only
+const CONTACT = { whatsapp: '', phone: '+917518987201', email: 'uniquequalityadvertisers@gmail.com' }; // whatsapp: country code and number, digits only
 const CHAT_URL = 'https://uqa-kukur.uqa-chat.workers.dev/'; // Kukur's free AI chat server; blank uses prepared answers only
 {
 const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -139,12 +139,12 @@ const K = [
   [/festival|diwali|holi|ugadi|sankranti|occasion/i, 'Festival campaigns get a themed design and their own coupon. Tick “Add a festival theme” in the estimator.', 'estimate'],
   [/permission|legal|allowed|rto/i, 'Outdoor ads need the right permissions first, so we check that before anything goes on the road.'],
   [/bike|auto|cab|rickshaw|vehicle/i, 'Your ad can go on bikes, autos and cabs. Bikes suit one neighbourhood, and autos cover more of the city.', 'estimate'],
-  [/contact|call|phone|email|whatsapp|talk/i, 'Call +91 75189 87201 or email nikhil3nika@gmail.com. You can also send your brief from the estimator.', 'contact-us'],
+  [/contact|call|phone|email|whatsapp|talk/i, 'Call +91 75189 87201 or email uniquequalityadvertisers@gmail.com. You can also send your brief from the estimator.', 'contact-us'],
   [/kukur|dog|bark|bhow|who are you/i, 'I am Kukur. My name is the Bhojpuri word for dog. Bhow bhow!'],
   [/^(hi|hello|hey|namaste|namaskara)\b/i, 'Bhow! What kind of business do you have: a shop, a startup, an IT firm or a big company?']];
 const PAGE = { shops: 'who-we-help.html#shops', startups: 'who-we-help.html#startups', it: 'who-we-help.html#it', big: 'who-we-help.html#big', track: 'report.html' }; // sections that live on other pages
 const say = (t, me, to) => { const p = document.createElement('p'); p.textContent = t; if (me) p.className = 'me'; if (to) { const a = document.createElement('a'); a.href = $(to) ? '#' + to : PAGE[to] || 'index.html#' + to; a.textContent = 'Show me'; p.append(' ', a); } $('log').append(p); $('log').scrollTop = 1e6; };
-const prepared = q => { const k = K.find(k => k[0].test(q)); k ? say(k[1], false, k[2]) : say('I do not have an answer for that yet. Call +91 75189 87201 or email nikhil3nika@gmail.com and the team will help.', false, 'contact-us'); };
+const prepared = q => { const k = K.find(k => k[0].test(q)); k ? say(k[1], false, k[2]) : say('I do not have an answer for that yet. Call +91 75189 87201 or email uniquequalityadvertisers@gmail.com and the team will help.', false, 'contact-us'); };
 const past = []; let waiting = false;
 const ask = async q => {
   if (waiting) return; waiting = true; say(q, true); past.push({ role: 'user', content: q });

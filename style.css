@@ -170,3 +170,5 @@ nav details>div{background:#081c22;border-color:#ffffff2e}nav details>div a:hove
 /* Bark sound button in the watching box */
 .watch #sound{grid-column:1/-1;min-height:44px;border:1px solid #ffffff55;border-radius:99px;color:#fff}.watch #sound:hover{background:#ffffff22}.watch #sound[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--g)}.mini #sound{margin:0;padding:0 4px;font-size:inherit}
 @media(max-width:1100px){#menuBtn{margin-left:auto}}
+/* The email address stays on one line */
+.ways{container-type:inline-size}.ways a[href^=mailto]{font-family:Mukta,sans-serif;font-weight:700;font-size:min(29px,4.9cqw);line-height:1.35;white-space:nowrap}
