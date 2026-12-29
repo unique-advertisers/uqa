@@ -5,23 +5,22 @@ const CHAT_URL = 'https://uqa-kukur.uqa-chat.workers.dev/'; // Kukur's free AI c
 const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
-/* Bark: made in the browser, so there is no audio file. */
-let ac, sound = false;
-const woof = t => {
-  const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
-  o.type = 'sawtooth'; o.frequency.setValueAtTime(240, t); o.frequency.exponentialRampToValueAtTime(430, t + .04); o.frequency.exponentialRampToValueAtTime(130, t + .17);
-  f.type = 'bandpass'; f.Q.value = 1.4; f.frequency.setValueAtTime(700, t); f.frequency.linearRampToValueAtTime(1250, t + .05); f.frequency.linearRampToValueAtTime(500, t + .18);
-  g.gain.setValueAtTime(.001, t); g.gain.exponentialRampToValueAtTime(.7, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .2);
-  o.connect(f).connect(g).connect(ac.destination); o.start(t); o.stop(t + .22);
-  const n = ac.createBufferSource(), b = ac.createBuffer(1, ac.sampleRate * .12, ac.sampleRate), d = b.getChannelData(0), ng = ac.createGain();
-  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
-  n.buffer = b; ng.gain.value = .12; n.connect(ng).connect(ac.destination); n.start(t);
+/* Bark: one real Shih Tzu bark, "Tiny Dog Bark" by qubodup, freesound.org/s/813120 (Creative Commons 0). Loaded the first time it is needed. */
+let ac, sound = false, clip, busy = false, lastBark = -1e9;
+const woof = async loud => {
+  if (busy || (!loud && performance.now() - lastBark < 30000)) return; // never cut a bark off; on his own he is heard at most every 30 seconds
+  busy = true; lastBark = performance.now(); setTimeout(() => { busy = false; }, 600);
+  ac ??= new (window.AudioContext || webkitAudioContext)(); const ready = ac.resume();
+  clip ??= fetch('kukur/bark.mp3').then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no)));
+  const b = await clip; await ready;
+  const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = b; g.gain.value = loud ? .5 : .25;
+  n.connect(g).connect(ac.destination); n.start(ac.currentTime + .05); // a moment for the speaker to wake, so the start is not clipped
 };
 const W = $('walker'); let barkT;
 const bark = loud => {
   W.classList.add('bark'); clearTimeout(barkT); barkT = setTimeout(() => W.classList.remove('bark'), 900);
   dispatchEvent(new Event('kukur-bark')); $('burst')?.classList.add('on'); setTimeout(() => $('burst')?.classList.remove('on'), 650);
-  if (loud || sound) try { ac ??= new (window.AudioContext || webkitAudioContext)(); ac.resume(); woof(ac.currentTime + .02); woof(ac.currentTime + .32); } catch {}
+  if (loud || sound) woof(loud).catch(() => { clip = null; });
 };
 addEventListener('kukur-caught', () => bark(false));
 for (const id of ['walker', 'heroBark', 'hero3d', 'studio']) $(id)?.addEventListener('click', () => bark(true));
