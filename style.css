@@ -167,3 +167,6 @@ nav details>div{background:#081c22;border-color:#ffffff2e}nav details>div a:hove
 .fit{margin-top:36px}.fit table{width:100%;border-collapse:collapse;text-align:left;background:#fff}.fit th,.fit td{padding:14px 16px;border-bottom:1px solid #16233f33;vertical-align:top}.fit thead th{background:var(--g);color:#fff}.fit tbody th{font-size:18px}
 @media(max-width:900px){.chan>li{grid-template-columns:200px minmax(0,1fr);align-items:start}.get{grid-column:1/-1}}
 @media(max-width:700px){.chan>li{grid-template-columns:minmax(0,1fr)}.fit thead{position:absolute;left:-999px}.fit tr{display:block;border-bottom:3px solid var(--g);padding:10px 14px}.fit tr:last-child{border:0}.fit tbody th{display:block;padding:4px 0;border:0;font:400 20px/1.2 var(--d)}.fit td{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;padding:7px 0}.fit td:last-child{border:0}.fit td::before{content:attr(data-h);font-weight:700}}
+/* Bark sound button in the watching box */
+.watch #sound{grid-column:1/-1;min-height:44px;border:1px solid #ffffff55;border-radius:99px;color:#fff}.watch #sound:hover{background:#ffffff22}.watch #sound[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--g)}.mini #sound{margin:0;padding:0 4px;font-size:inherit}
+@media(max-width:1100px){#menuBtn{margin-left:auto}}

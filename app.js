@@ -25,7 +25,7 @@ const bark = loud => {
 };
 addEventListener('kukur-caught', () => bark(false));
 for (const id of ['walker', 'heroBark', 'hero3d', 'studio']) $(id)?.addEventListener('click', () => bark(true));
-$('sound').onclick = e => { sound = !sound; e.target.setAttribute('aria-pressed', sound); e.target.textContent = 'Bark sound: ' + (sound ? 'on' : 'off'); if (sound) bark(true); };
+if ($('sound')) $('sound').onclick = e => { sound = !sound; e.target.setAttribute('aria-pressed', sound); e.target.textContent = 'Bark sound: ' + (sound ? 'on' : 'off'); if (sound) bark(true); };
 setInterval(() => { if (!document.hidden && !still) bark(false); }, 9000);
 
 /* Kukur walks along the first line of whichever heading is in view. */
@@ -179,7 +179,6 @@ document.querySelectorAll('main > section[id]').forEach(s => gspot.observe(s));
   const shut = keep => groups.forEach(g => { if (g !== keep) g.open = false; });
   const menu = o => { nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
   groups.forEach(g => g.addEventListener('toggle', () => { if (g.open) shut(g); }));
-  if (matchMedia('(max-width:480px)').matches) nav.append(document.getElementById('sound'));
   mb.onclick = () => menu(!nav.classList.contains('open'));
   nav.addEventListener('click', e => { if (e.target.closest('a')) { shut(); menu(false); } });
   addEventListener('click', e => { if (!e.target.closest('header')) { shut(); menu(false); } });
@@ -194,3 +193,7 @@ document.querySelectorAll('main > section[id]').forEach(s => gspot.observe(s));
 { let moved = false; for (const n of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(n, () => moved = true, { once: true, passive: true });
   const land = () => { const id = location.hash.slice(1); if (id && !moved) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }); document.documentElement.classList.add('smooth'); }; // smooth scrolling starts only now, so the two never overlap
   addEventListener('load', () => (document.fonts?.ready ?? Promise.resolve()).then(() => setTimeout(land, 60))); }
+
+/* Bark sound sits in the "Kukur is watching" box; small screens have no box, so it joins the buttons under the headline */
+{ const b = document.getElementById('sound'), card = document.querySelector('.watch'), row = document.querySelector('.hero .mini'), small = matchMedia('(max-width:1000px)');
+  if (b && card && row) { const put = () => { (small.matches ? row : card).append(b); b.classList.toggle('plain', small.matches); }; small.addEventListener('change', put); put(); } }
