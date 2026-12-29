@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.svg?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Mukta:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=27"><link rel="stylesheet" href="side.css?v=2">
+<link rel="stylesheet" href="style.css?v=28"><link rel="stylesheet" href="side.css?v=2">
 <link rel="preload" as="image" href="kukur/street.webp?v=1"><link rel="preload" as="fetch" crossorigin href="kukur/depth.bin?v=1"><link rel="preload" as="fetch" crossorigin href="kukur/body.webp?v=1"><link rel="preload" as="fetch" crossorigin href="kukur/h2-09.webp?v=1">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -102,6 +102,20 @@
 <p class="lead">Kukur is the Bhojpuri word for dog, and our mascot is a fluffy orange Bengaluru puppy who never lets a good offer pass. Pick an outfit, then drag to turn Kukur around.</p>
 <div class="studio"><div id="studio" role="img" aria-label="3D model of Kukur in the selected outfit"></div>
 <div><div class="chips" id="outfits" role="group" aria-label="Outfit"></div><h3 id="oName"></h3><p id="oText"></p></div></div>
+<h2 data-walk class="gap" id="create">Create your own avatar</h2>
+<p class="lead">Pick a character and an outfit. Each one is our own original design, so there is no film hero to license.</p>
+<div class="gen maker"><div id="gFace"></div><div><div aria-live="polite"><h3 id="gName"></h3><p id="gText"></p><p class="quote" id="gLine"></p></div>
+<p class="pickname" id="lAnimal">Character</p><div class="chips" id="gAnimal" role="group" aria-labelledby="lAnimal"></div>
+<p class="pickname" id="lHat">Outfit</p><div class="chips" id="gHat" role="group" aria-labelledby="lHat"></div>
+<button class="btn" id="gNew" type="button">Surprise me</button></div></div>
+<h3 class="ideas">Ideas to start with</h3>
+<ul class="faces" id="faces"></ul>
+<h2 data-walk class="gap" id="street">Your avatar, out in the crowd</h2>
+<p class="lead">Your avatar can walk through busy streets and public places, wearing your QR code. We provide the people and the costume.</p>
+<div class="scene" id="scene" role="img" aria-label="A person in your avatar costume, wearing a QR code, waving to people in a crowded street"></div>
+<ol class="walkout"><li><h3>You choose the avatar</h3><p>Use one you made above, Kukur, or your own brand character.</p></li><li><h3>We bring the people and costume</h3><p>Our person wears your avatar costume with your QR code on the front.</p></li><li><h3>People meet it and scan</h3><p>They say hello, take a photo and scan for your offer. This QR code is counted separately.</p></li></ol>
+<p class="lead">Good places are markets, metro station areas, tech parks, food streets, college fests and malls. We go only where we have permission.</p>
+<p class="cta"><a class="btn" href="#estimate" id="useIt">Plan a campaign with this avatar</a></p>
 </div></section>
 
 <section class="band" id="estimate"><div class="wrap">
@@ -134,5 +148,5 @@
 <div id="log" role="log" aria-live="polite"></div><div class="chips" id="quick"></div>
 <form id="cForm"><input id="cIn" aria-label="Your question" placeholder="Ask about ads or avatars" autocomplete="off" maxlength="200"><button class="btn" type="submit">Send</button></form></section>
 <script src="side.js?v=2"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="app.js?v=27"></script><script type="module" src="hero.js?v=5"></script><script type="module" src="scene.js?v=22"></script>
+<script src="app.js?v=28"></script><script type="module" src="hero.js?v=5"></script><script type="module" src="scene.js?v=22"></script>
 </body></html>

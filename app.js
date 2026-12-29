@@ -89,9 +89,45 @@ const H = {
   teacher: ['teacher', '<path d="M100 16l66 24-66 24-66-24Z" fill="#16233f"/><path d="M152 44v26" stroke="#ffc414" stroke-width="5"/>', 'coaching and edtech', 'Homework: scan this before Friday.']
 };
 let fid = 0;
-const face = (a, h) => { const [n, c, back, front] = A[a], k = 'f' + fid++, w = a === 'owl' ? 22 : 16;
+const face = (a, h, bare) => { const [n, c, back, front] = A[a], k = 'f' + fid++, w = a === 'owl' ? 22 : 16;
   const eye = (x, s) => `<g transform="translate(${x} 94)"><ellipse rx="${w}" ry="${w + 4}" fill="#fff" stroke="#16233f" stroke-width="3"/><ellipse cx="${s}" cy="1" rx="11" ry="15" fill="url(#${k}i)"/><ellipse cx="${s}" cy="2" rx="5" ry="8" fill="#0d1428"/><circle cx="${s + 4}" cy="-6" r="4.5" fill="#fff"/><circle cx="${s - 4}" cy="8" r="2.2" fill="#fff"/><path d="M${-w - 3} ${-w * .55}Q0 ${-w - 14} ${w + 3} ${-w * .55}" fill="none" stroke="#16233f" stroke-width="6" stroke-linecap="round"/></g>`;
-  return `<svg class="face" viewBox="0 0 200 200" role="img" aria-label="${n} the ${H[h][0]}"><defs><linearGradient id="${k}i" x2="0" y2="1"><stop stop-color="#123a8a"/><stop offset="1" stop-color="#59c3f0"/></linearGradient><clipPath id="${k}c"><circle cx="100" cy="104" r="58"/></clipPath></defs><circle cx="100" cy="100" r="96" fill="#bfe6ee"/><path d="M4 100a96 96 0 0 0 192 0L100 128Z" fill="#8fcfe0"/><g stroke="#16233f" stroke-width="4" stroke-linejoin="round">${back.replaceAll('C', c)}<circle cx="100" cy="104" r="58" fill="${c}"/></g><path clip-path="url(#${k}c)" d="M150 30Q178 120 60 164L170 180Z" fill="#16233f" opacity=".22"/><path d="M58 78q8-18 24-24" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/>${eye(77, 2)}${eye(123, -2)}${front}<g stroke="#16233f" stroke-width="3" stroke-linejoin="round">${H[h][1]}</g></svg>`; };
+  return `<svg ${bare || 'class="face"'} viewBox="0 0 200 200" role="img" aria-label="${n} the ${H[h][0]}"><defs><linearGradient id="${k}i" x2="0" y2="1"><stop stop-color="#123a8a"/><stop offset="1" stop-color="#59c3f0"/></linearGradient><clipPath id="${k}c"><circle cx="100" cy="104" r="58"/></clipPath></defs>${bare ? '' : '<circle cx="100" cy="100" r="96" fill="#bfe6ee"/><path d="M4 100a96 96 0 0 0 192 0L100 128Z" fill="#8fcfe0"/>'}<g stroke="#16233f" stroke-width="4" stroke-linejoin="round">${back.replaceAll('C', c)}<circle cx="100" cy="104" r="58" fill="${c}"/></g><path clip-path="url(#${k}c)" d="M150 30Q178 120 60 164L170 180Z" fill="#16233f" opacity=".22"/><path d="M58 78q8-18 24-24" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/>${eye(77, 2)}${eye(123, -2)}${front}<g stroke="#16233f" stroke-width="3" stroke-linejoin="round">${H[h][1]}</g></svg>`; };
+/* Create your own avatar, and see it in the street */
+let mine = '';
+if ($('gFace')) {
+const M = ['shy but brilliant', 'always late, never wrong', 'dramatic about small things', 'speaks in film-style dialogue', 'proud of one terrible dance move', 'polite until someone mentions full price'];
+const P = ['from Church Street', 'from a Majestic bus stand', 'who lives in a Whitefield lift lobby', 'from a Jayanagar rooftop', 'who knows every Indiranagar shortcut', 'raised in an HSR cloud kitchen'];
+const SUIT = { chef: '#ffffff', rider: '#e0364c', detective: '#b98a58', dj: '#1f5fd0', astronaut: '#e8eef5', teacher: '#ffc629' }, INK = '#16233f';
+const man = (x, y, c, skin, hair, extra = '') => `<g transform="translate(${x} ${y})"><path d="M-13 78v50M13 78v50" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><rect x="-27" y="4" width="54" height="86" rx="22" fill="${c}"/>${extra}<circle cy="-20" r="21" fill="${skin}"/><path d="M-22-20a22 22 0 0 1 44 0q-22-13-44 0Z" fill="${hair}"/></g>`;
+const CELLS = '1011010011010110100101101011010010110'; // drawing of a QR code only, it does not open anything
+const eyeBox = (x, y) => `<rect x="${x}" y="${y}" width="18" height="18" fill="${INK}"/><rect x="${x + 3.5}" y="${y + 3.5}" width="11" height="11" fill="#fff"/><rect x="${x + 6}" y="${y + 6}" width="6" height="6" fill="${INK}"/>`;
+let qr = eyeBox(-31, 0) + eyeBox(13, 0) + eyeBox(-31, 44); for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) if (!(x < 3 && y < 3) && !(x > 6 && y < 3) && !(x < 3 && y > 6) && CELLS[(x * 7 + y * 11) % 37] === '1') qr += `<rect x="${-31 + x * 6.2}" y="${y * 6.2}" width="6.2" height="6.2" fill="${INK}"/>`;
+const shop = (x, w, h, c, a) => `<rect x="${x}" y="${330 - h}" width="${w}" height="${h}" fill="${c}"/>${Array.from({ length: Math.floor((h - 130) / 50) }, (_, r) => Array.from({ length: Math.floor((w - 20) / 44) }, (_, i) => `<rect x="${x + 16 + i * 44}" y="${350 - h + r * 50}" width="24" height="30" rx="2" fill="#ffe6a6"/>`).join('')).join('')}<rect x="${x + 12}" y="250" width="${w - 24}" height="80" fill="#24406f"/><path d="M${x} 222h${w}l8 32H${x - 8}Z" fill="${a}"/>`;
+const crowd = (y, list) => list.map(([x, c, s, h]) => man(x, y, c, s, h)).join('');
+const A1 = [[40, '#7fa3b5', '#c98d5f', '#2a1c14'], [150, '#d98a3a', '#a86b43', '#1c1512'], [265, '#5b8f6a', '#e0ad80', '#3a261a'], [500, '#b4566a', '#8d5836', '#1c1512'], [610, '#6d78b8', '#c98d5f', '#2a1c14'], [725, '#c9a13b', '#a86b43', '#1c1512']];
+$('scene').innerHTML = `<svg viewBox="-85 0 930 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect x="-85" width="930" height="440" fill="#8fd0ee"/><circle cx="640" cy="60" r="30" fill="#ffc629"/>${shop(-95, 245, 250, '#f0b27a', '#c9283e')}${shop(150, 150, 300, '#dff3f8', '#1f5fd0')}${shop(300, 170, 230, '#f7d9a8', '#2f9e5b')}${shop(470, 140, 290, '#e79a8a', '#ffc629')}${shop(610, 245, 240, '#cfe3c4', '#c9283e')}<rect x="-85" y="328" width="930" height="112" fill="#6b7690"/><rect x="-85" y="328" width="930" height="10" fill="#d5dbe6"/>
+<g class="flow">${[-1520, -760, 0, 760].map(x => `<g transform="translate(${x})">${crowd(232, A1)}</g>`).join('')}</g><g id="hero-av"></g>
+${man(205, 290, '#1f5fd0', '#a86b43', '#1c1512', '<path d="M22 24l42-12" stroke="#a86b43" stroke-width="13" stroke-linecap="round"/><rect x="58" y="-12" width="17" height="32" rx="4" fill="#16233f" transform="rotate(12 66 4)"/>')}${man(560, 296, '#c9283e', '#e0ad80', '#3a261a', '<path d="M-22 22l-34-30" stroke="#e0ad80" stroke-width="13" stroke-linecap="round"/>')}</svg>`;
+if (!still && 'IntersectionObserver' in window) new IntersectionObserver(e => $('scene').classList.toggle('go', e[0].isIntersecting)).observe($('scene'));
+
+let who = 'parrot', hat = 'dj', bio = [pick(P), pick(M)];
+const press = (box, on) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === on));
+const show = () => {
+  const [name, fur] = A[who], job = H[hat][0], suit = SUIT[hat]; mine = `${name} the ${job}`;
+  $('gFace').innerHTML = face(who, hat); $('gName').textContent = mine; $('gText').textContent = `${/^[aeiou]/.test(who) ? 'An' : 'A'} ${who} ${bio[0]}, ${bio[1]}. Best for ${H[hat][2]}.`; $('gLine').textContent = `“${H[hat][3]}”`;
+  press($('gAnimal'), who); press($('gHat'), hat);
+  $('hero-av').innerHTML = `<g class="bob"><g stroke="${INK}" stroke-width="4" stroke-linejoin="round"><path d="M340 340h34v66h-44q0-14 10-16ZM420 340h-34v66h44q0-14-10-16Z" fill="${fur}"/><path d="M322 236q-52 20-44 74 4 16 20 10 12-6 8-22 0-20 26-26Z" fill="${suit}"/><g class="wave"><path d="M438 236q40-6 48-60 2-18 18-14 16 6 12 26-10 74-66 86Z" fill="${suit}"/><circle cx="504" cy="166" r="16" fill="${fur}"/></g><path d="M326 226q54-26 108 0 26 60 8 128-62 18-124 0-18-68 8-128Z" fill="${suit}"/><rect x="336" y="240" width="88" height="106" rx="8" fill="#fff"/></g><g transform="translate(380 249)">${qr}</g><text x="380" y="336" text-anchor="middle" font-family="Mukta,sans-serif" font-weight="700" font-size="17" fill="${INK}">SCAN ME</text>${face(who, hat, 'x="272" y="26" width="216" height="216"')}</g>`;
+};
+const buttons = (box, list, set) => { box.innerHTML = list.map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join(''); box.onclick = e => { const k = e.target.closest('button')?.dataset.k; if (k) { set(k); show(); } }; };
+const cap = t => t[0].toUpperCase() + t.slice(1);
+buttons($('gAnimal'), Object.keys(A).map(k => [k, cap(k)]), k => { who = k; bio = [pick(P), pick(M)]; }); buttons($('gHat'), Object.keys(H).map(k => [k, cap(H[k][0])]), k => { hat = k; });
+$('gNew').onclick = () => { const was = who + hat; do { who = pick(Object.keys(A)); hat = pick(Object.keys(H)); } while (who + hat === was); bio = [pick(P), pick(M)]; show(); };
+$('faces').innerHTML = [['cat', 'detective', 'Hunts for hidden deals'], ['elephant', 'chef', 'Never forgets an order'], ['parrot', 'dj', 'Repeats your jingle'], ['monkey', 'rider', 'Takes every shortcut'], ['squirrel', 'astronaut', 'Saves up for launch day'], ['owl', 'teacher', 'Explains it by midnight']].map(f => `<li><button type="button" data-a="${f[0]}" data-h="${f[1]}">${face(f[0], f[1])}<b>${A[f[0]][0]} the ${H[f[1]][0]}</b><span>${f[2]}</span></button></li>`).join('');
+$('faces').onclick = e => { const b = e.target.closest('button'); if (!b) return; who = b.dataset.a; hat = b.dataset.h; bio = [pick(P), pick(M)]; show(); $('create').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); };
+$('useIt').addEventListener('click', () => { $('c-street').checked = true; $('est').dispatchEvent(new Event('input')); });
+show();
+}
+
 /* Hero idea card and ticker (home page) */
 if ($('iPic')) {
 const IDEAS = [['monkey', 'rider', 'The same street, every day', 'Riders repeat one short loop until people know your name.'], ['cat', 'detective', 'Find the hidden bike', 'Scan five branded bikes around the area to win.'], ['elephant', 'chef', 'A coupon from next door', 'Two businesses send customers to each other.'], ['owl', 'teacher', 'Ask the expert avatar', 'Your specialist explains one thing in 30 seconds.']];
@@ -103,7 +139,7 @@ $('tick').innerHTML = Array(4).fill(['Bikes', 'Autos', 'AI avatars', 'Bhow bhow!
 
 /* Estimator (home page): campaign size only, never a price */
 if ($('est')) {
-const C = [['bikes', 'Bikes', 1], ['autos', 'Autos', 0], ['cabs', 'Cabs', 0], ['shops', 'Shop counters', 0], ['video', 'AI avatar videos', 1], ['creator', 'Creator avatars', 0]];
+const C = [['bikes', 'Bikes', 1], ['autos', 'Autos', 0], ['cabs', 'Cabs', 0], ['shops', 'Shop counters', 0], ['video', 'AI avatar videos', 1], ['creator', 'Creator avatars', 0], ['street', 'Avatars in the street', 0]];
 $('eCh').innerHTML = C.map(c => `<label class="check" for="c-${c[0]}"><input type="checkbox" id="c-${c[0]}"${c[2] ? ' checked' : ''}>${c[1]}</label>`).join('');
 const TIP = { shop: 'Start with shop counters and one nearby bike loop.', startup: 'Keep to one area first, then grow from the channel that worked.', it: 'Pair autos near tech parks with an expert avatar on LinkedIn.', big: 'Run two messages in two areas before going citywide.' };
 let brief = '';
@@ -112,12 +148,13 @@ const est = () => {
   if (on('bikes')) L.push([25 * big, 'bikes with QR stickers']); if (on('autos')) L.push([(t < 2 ? 50 : 100) * big, 'autos with your ad']);
   if (on('cabs')) L.push([20 * big, 'cabs with seat-back cards']); if (on('shops')) L.push([(t < 2 ? 10 : 20) * big, 'shop counters']);
   if (on('video')) L.push([[1, 2, 4, 8][t] * big, 'AI avatar videos']); if (on('creator')) L.push([(t < 2 ? 1 : 3) * big, 'creator avatars']);
+  if (on('street')) L.push([(t < 2 ? 1 : 2) * big, 'people in avatar costumes with your QR code']);
   if ($('eFest').checked) L.push([1, 'festival design and coupon']);
   const time = $('eTime').selectedOptions[0].text, area = $('eArea').value;
   $('rTitle').textContent = `About ${time} in ${area === 'My own neighbourhood' ? 'your neighbourhood' : area}`;
   $('rList').innerHTML = L.map(l => `<li><b>${l[0]}</b><span>${l[1]}</span></li>`).join('') || '<li>Choose at least one channel to see an estimate.</li>';
   $('rTip').textContent = TIP[ty]; $('copied').textContent = '';
-  brief = `Campaign brief for UQA\nBusiness: ${$('eType').selectedOptions[0].text}\nLength: ${time}\nArea: ${area}\n` + L.map(l => `- ${l[0]} ${l[1]}`).join('\n');
+  brief = `Campaign brief for UQA\nBusiness: ${$('eType').selectedOptions[0].text}\nLength: ${time}\nArea: ${area}\n` + L.map(l => `- ${l[0]} ${l[1]}`).join('\n') + (on('street') && mine ? `\nAvatar: ${mine}` : '');
   const q = encodeURIComponent(brief), box = $('contact'); box.textContent = '';
   const link = (href, text) => { const a = document.createElement('a'); a.className = 'btn dark'; a.href = href; a.textContent = text; box.append(a, ' '); };
   if (CONTACT.whatsapp) link(`https://wa.me/${CONTACT.whatsapp}?text=${q}`, 'Send on WhatsApp'); if (CONTACT.email) link(`mailto:${CONTACT.email}?subject=Campaign%20brief&body=${q}`, 'Send by email'); if (CONTACT.phone) link('tel:' + CONTACT.phone, 'Call us');
@@ -134,6 +171,7 @@ const K = [
   [/big|enterprise|large|corporate|brand/i, 'Big companies can run a city takeover, own a new mascot, and test two messages in two areas.', 'big'],
   [/\b(eco|bio\w*|green|earth|environment\w*|sustainab\w*|plastic|seed|cloth|cotton)\b/i, 'For earth-friendly ads, pick seed-paper coupons people can plant, cotton banners in place of plastic flex, or reusable cloth bags with your name. Our goal is biodegradable material for every printed ad, and we tell you what yours is printed on before you book.', 'eco'],
   [/shop|store|kirana|ration|rasan|salon|cafe|restaurant|gym|dukan/i, 'For a local shop, start with a counter QR card and bikes that loop around your neighbourhood.', 'shops'],
+  [/costume|crowd|walk(ing)? (avatar|mascot)|street avatar|avatars? (in|on) (the )?street/i, 'Your avatar can walk through busy public places wearing your QR code. We provide the people and the costume, and go only where we have permission.', 'street'],
   [/avatar|influencer|mascot|character|video|reel|social/i, 'We can use me, create an original character, or make an avatar of a real person with their written consent.', 'avatars'],
   [/track|qr|scan|result|report|roi/i, 'Each channel gets its own QR code. Open “View my advertisement” to see charts of what each one brings, and save a free PDF report.', 'track'],
   [/festival|diwali|holi|ugadi|sankranti|occasion/i, 'Festival campaigns get a themed design and their own coupon. Tick “Add a festival theme” in the estimator.', 'estimate'],
