@@ -148,3 +148,8 @@ nav details>div{position:absolute;top:calc(100% + 12px);left:-16px;min-width:240
 @media(max-width:1100px){#menuBtn{order:3}#sound{order:2}}
 @media(max-width:700px){.why{padding:28px 20px 30px;margin-top:52px}.why ul{grid-template-columns:minmax(0,1fr);gap:22px}.why .big-p{font-size:20px}}
 @media(max-width:480px){#menuBtn{margin-left:auto}#nav #sound{display:block;width:100%;text-align:left;padding:12px 0;border-top:1px solid #16233f1f;font-size:17px}.report header nav{margin:0 6px 0 auto}#pdfTop{display:none!important}}
+/* Original dark top bar */
+header{background:#081c22f2;color:#fff;border-color:#ffffff2e;box-shadow:none}header .btn{color:var(--g)}header :focus-visible{outline-color:var(--y)}#menuBtn{border-color:#ffffff80}
+nav details>div{background:#081c22;border-color:#ffffff2e}nav details>div a:hover{background:#ffffff1f}
+@media(max-width:1100px){#nav{background:#081c22;border-color:#ffffff2e}#nav>a,#nav summary{border-color:#ffffff26}#nav details>div{background:none}}
+@media(max-width:480px){#nav #sound{border-color:#ffffff26}}
