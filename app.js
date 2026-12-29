@@ -139,8 +139,8 @@ $('tick').innerHTML = Array(4).fill(['Bikes', 'Autos', 'AI avatars', 'Bhow bhow!
 
 /* Estimator (home page): campaign size only, never a price */
 if ($('est')) {
-const C = [['bikes', 'Bikes', 1], ['autos', 'Autos', 0], ['cabs', 'Cabs', 0], ['shops', 'Shop counters', 0], ['video', 'AI avatar videos', 1], ['creator', 'Creator avatars', 0], ['street', 'Avatars in the street', 0]];
-$('eCh').innerHTML = C.map(c => `<label class="check" for="c-${c[0]}"><input type="checkbox" id="c-${c[0]}"${c[2] ? ' checked' : ''}>${c[1]}</label>`).join('');
+const C = [['bikes', 'Bikes', 1], ['autos', 'Autos', 0], ['cabs', 'Cabs', 0], ['shops', 'Shop counters', 0], ['video', 'AI avatar videos', 1], ['creator', 'Creator avatars', 0], ['street', 'Street avatars', 0]];
+$('eCh').innerHTML = C.map(c => `<label class="check" for="c-${c[0]}"><input type="checkbox" id="c-${c[0]}"${c[2] ? ' checked' : ''}>${c[1]}</label>`).join('') + '<label class="check" for="eFest"><input type="checkbox" id="eFest">Festival theme</label>';
 const TIP = { shop: 'Start with shop counters and one nearby bike loop.', startup: 'Keep to one area first, then grow from the channel that worked.', it: 'Pair autos near tech parks with an expert avatar on LinkedIn.', big: 'Run two messages in two areas before going citywide.' };
 let brief = '';
 const est = () => {

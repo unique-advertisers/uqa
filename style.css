@@ -180,3 +180,4 @@ nav details>div{background:#081c22;border-color:#ffffff2e}nav details>div a:hove
 @keyframes flow{to{transform:translateX(760px)}}@keyframes bob{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg) translateY(-5px)}}@keyframes wave{from{transform:rotate(-5deg)}to{transform:rotate(9deg)}}
 .walkout{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.walkout h3{font-size:22px}.cta{margin-top:24px}
 @media(max-width:760px){.walkout{grid-template-columns:minmax(0,1fr);gap:18px}.maker #gFace{position:static;margin:auto}.maker{gap:18px;padding:20px}.green .gap{margin-top:84px}}
+#est legend{padding:0}#est input[type=checkbox]{margin:0}
