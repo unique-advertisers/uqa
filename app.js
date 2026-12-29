@@ -135,7 +135,7 @@ const est = () => {
 $('est').addEventListener('input', est); $('est').addEventListener('submit', e => e.preventDefault()); est();
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(brief); $('copied').textContent = 'Brief copied.'; } catch { $('copied').textContent = 'Your browser blocked copying. Select the text above instead.'; } };
 
-/* Ask Kukur: matches questions to prepared answers. No account or key needed. */
+/* AI Chat Bot - Kukur: matches questions to prepared answers. No account or key needed. */
 const K = [
   [/price|cost|rate|charge|budget|cheap|kitna|paisa|₹|rs\b/i, 'Every campaign is quoted separately. Use the estimator to see the likely size of your plan, and we confirm the cost after we understand your brief.', 'estimate'],
   [/startup|launch|app\b/i, 'For a startup, I would pick one area and one launch day: bikes in the morning, a founder avatar video, then a city hunt.', 'startups'],
@@ -179,3 +179,21 @@ $('chatBtn').onclick = () => open($('chat').hidden); $('chatX').onclick = () => 
 /* Show which part of the page you are in */
 const links = [...document.querySelectorAll('nav a[href^="#"]')], spot = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => { const on = l.hash === '#' + e.target.id; l.classList.toggle('here', on); on ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); }); }), { rootMargin: '-40% 0px -55%' });
 document.querySelectorAll('main > section[id]').forEach(s => spot.observe(s));
+const groups = [...document.querySelectorAll('nav details')], gspot = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) groups.forEach(g => g.classList.toggle('here', g.dataset.for.split(' ').includes(e.target.id))); }), { rootMargin: '-40% 0px -55%' });
+document.querySelectorAll('main > section[id]').forEach(s => gspot.observe(s));
+
+/* Top menu: one list open at a time; closes after a choice, a click outside or Escape */
+{ const nav = document.getElementById('nav'), mb = document.getElementById('menuBtn');
+  const shut = keep => groups.forEach(g => { if (g !== keep) g.open = false; });
+  const menu = o => { nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
+  groups.forEach(g => g.addEventListener('toggle', () => { if (g.open) shut(g); }));
+  if (matchMedia('(max-width:480px)').matches) nav.append(document.getElementById('sound'));
+  mb.onclick = () => menu(!nav.classList.contains('open'));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) { shut(); menu(false); } });
+  addEventListener('click', e => { if (!e.target.closest('header')) { shut(); menu(false); } });
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; const g = groups.find(g => g.open); if (g) { shut(); g.firstElementChild.focus(); } else if (nav.classList.contains('open')) { menu(false); mb.focus(); } }); }
+
+/* Moving pictures: run only while they are on screen */
+{ const pics = document.querySelectorAll('.anim'), b = document.getElementById('still'), io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
+  pics.forEach(p => io.observe(p));
+  b.onclick = () => { const off = document.body.classList.toggle('still'); b.setAttribute('aria-pressed', off); b.textContent = off ? 'Play pictures' : 'Pause pictures'; }; }
