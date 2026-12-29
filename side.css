@@ -21,3 +21,6 @@ header .row2{display:flex!important;order:9;flex:0 0 calc(100% + 32px);width:aut
 @media(max-width:1100px){.intro,.faq{padding-top:238px}.report .top{padding-top:158px}.word{top:clamp(142px,19vh,190px)}}
 @media(max-width:760px){.hero h1{padding-top:148px}.word{top:258px}}
 @media(max-width:1100px){header,.report header{overflow:hidden;padding:7px 14px 0 18px!important}}
+/* Icons at the bottom of the page */
+footer a.ico{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}footer a.ico svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--y,#ffc629);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.foot a[href^=tel],.foot a[href^=mailto]{min-height:36px}.rfoot a.ico{gap:5px}.rfoot a.ico svg{width:18px;height:18px}
+@media print{footer a.ico svg{stroke:currentColor}}
