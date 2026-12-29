@@ -128,11 +128,8 @@ $('useIt').addEventListener('click', () => { $('c-street').checked = true; $('es
 show();
 }
 
-/* Hero idea card and ticker (home page) */
-if ($('iPic')) {
-const IDEAS = [['monkey', 'rider', 'The same street, every day', 'Riders repeat one short loop until people know your name.'], ['cat', 'detective', 'Find the hidden bike', 'Scan five branded bikes around the area to win.'], ['elephant', 'chef', 'A coupon from next door', 'Two businesses send customers to each other.'], ['owl', 'teacher', 'Ask the expert avatar', 'Your specialist explains one thing in 30 seconds.']];
-let idea = 0; const showIdea = n => { idea = (n + IDEAS.length) % IDEAS.length; const d = IDEAS[idea]; $('iPic').innerHTML = face(d[0], d[1]); $('iName').textContent = d[2]; $('iText').textContent = d[3]; $('iBars').innerHTML = IDEAS.map((_, i) => `<i class="${i <= idea ? 'on' : ''}"></i>`).join(''); };
-$('iPrev').onclick = () => showIdea(idea - 1); $('iNext').onclick = () => showIdea(idea + 1); showIdea(0);
+/* Ticker (home page) */
+if ($('tick')) {
 const paw = '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="6" ry="5"/><circle cx="4.5" cy="10" r="2.6"/><circle cx="9.5" cy="5.5" r="2.6"/><circle cx="14.5" cy="5.5" r="2.6"/><circle cx="19.5" cy="10" r="2.6"/></svg>';
 $('tick').innerHTML = Array(4).fill(['Bikes', 'Autos', 'AI avatars', 'Bhow bhow!', 'Shop counters', 'Cabs', 'Festival offers', 'QR tracking'].map(w => `<span>${w}</span>${paw}`).join('')).join('');
 }

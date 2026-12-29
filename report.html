@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Mukta:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=29"><link rel="stylesheet" href="report.css?v=2"><link rel="stylesheet" href="side.css?v=3">
+<link rel="stylesheet" href="style.css?v=30"><link rel="stylesheet" href="report.css?v=3"><link rel="stylesheet" href="side.css?v=3">
 </head>
 <body class="report">
 <a class="skip" href="#main">Skip to content</a>
@@ -25,28 +25,36 @@
 <nav aria-label="Main"><a href="index.html">Back to website</a></nav><button class="btn" id="pdfTop" type="button">Download PDF</button></header>
 <main id="main">
 <section class="top"><div class="wrap"><h1>View my advertisement</h1>
-<p class="lead">See what your campaign is bringing you, compare each channel and area, and save a free PDF report.</p>
-<div class="open"><label class="btn gold" for="file">Open my campaign file</label><input id="file" type="file" accept=".csv,text/csv"><button class="btn glass" id="tpl" type="button">Get a blank file</button><button class="btn glass" id="sample" type="button" hidden>Show the sample</button></div>
-<p class="small">UQA sends you this file (CSV). It opens only on your device and is not uploaded anywhere.</p>
+<p class="lead">See in simple words and pictures what your ads are bringing you.</p>
+<div class="open"><label class="btn gold" for="file">Open my campaign file</label><input id="file" type="file" accept=".csv,text/csv"><button class="btn glass" id="sample" type="button" hidden>Show the example</button></div>
+<p class="small">Already a client? UQA sends you this file. It opens only on your device. Not a client yet? Look at the example below.</p>
 <p id="msg" role="alert"></p></div></section>
 <section class="wrap body">
-<div class="name"><h2 id="cName"></h2><p id="tagS">Sample numbers, shown only to explain the report</p></div>
-<div class="filters"><label>Period<select id="range"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="0" selected>Whole campaign</option></select></label><label>Channel<select id="ch"></select></label><label>Area<select id="ar"></select></label></div>
-<p id="finding" aria-live="polite"></p>
-<dl id="tiles"></dl>
+<div class="hero-say"><img src="kukur/o0-21.webp" alt="" width="170" height="170"><div class="bubble"><p id="tagS">Example with made-up numbers</p><h2 id="cName"></h2><p id="big" aria-live="polite"></p><p id="bigNote"></p></div></div>
+<div class="filters" role="group" aria-label="Choose what to show"><label>Show days<select id="range"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="0" selected>Whole campaign</option></select></label><label>Type of ad<select id="ch"></select></label><label>Place<select id="ar"></select></label></div>
+
+<h2 class="ask-h">What happened after people saw your ad?</h2>
+<ol id="steps"></ol>
+
 <div class="grid">
-<figure class="wide"><figcaption><h3>Scans each day</h3><p>QR code scans and link taps</p></figcaption><div id="cDay"></div></figure>
-<figure><figcaption><h3>Offers used by channel</h3><p>Customers who came and used the offer</p></figcaption><div id="cCh"></div></figure>
-<figure><figcaption><h3>Offers used by area</h3><p>Where those customers saw your ad</p></figcaption><div id="cAr"></div></figure>
-<figure><figcaption><h3>From scan to customer</h3><p>How many scans reached each step</p></figcaption><div id="cFun"></div></figure>
-<figure><figcaption><h3>Busiest days of the week</h3><p>Average scans per day</p></figcaption><div id="cWk"></div></figure>
+<figure><figcaption><h3>Out of every 100 scans</h3><p class="answer" id="aPeople"></p></figcaption><div id="cPeople"></div></figure>
+<figure><figcaption><h3>Which ad brought the most customers?</h3><p class="answer" id="aCh"></p></figcaption><div id="cPie"></div></figure>
+<figure><figcaption><h3>Where did they come from?</h3><p class="answer" id="aAr"></p></figcaption><div id="cAr"></div></figure>
+<figure><figcaption><h3>Which ad is best at turning a scan into a customer?</h3><p class="answer" id="aRate"></p></figcaption><div id="cRate"></div></figure>
+<figure><figcaption><h3>Which days are busiest?</h3><p class="answer" id="aWk"></p></figcaption><div id="cWk"></div></figure>
+<figure><figcaption><h3>Your campaign, day by day</h3><p class="answer" id="aCal"></p></figcaption><div id="cCal"></div></figure>
+<figure class="wide"><figcaption><h3>Are more people scanning over time?</h3><p class="answer" id="aDay"></p></figcaption><div id="cDay"></div></figure>
 </div>
-<div class="value"><div><h3>What is it worth to you?</h3><p>Enter what one customer usually spends. This stays on your device.</p><label>Average sale in rupees<input id="avg" type="number" min="0" max="10000000" step="1" inputmode="numeric" placeholder="For example 300"></label></div><p id="worth" aria-live="polite"></p></div>
-<details><summary>See all numbers as a table</summary><div class="scroll"><table><thead><tr><th scope="col">Channel</th><th scope="col">Area</th><th scope="col">Scans</th><th scope="col">Offers opened</th><th scope="col">Offers used</th><th scope="col">Used per 100 scans</th></tr></thead><tbody id="rows"></tbody></table></div></details>
-<div class="open end"><button class="btn" id="pdf" type="button">Download PDF report</button><button class="btn line" id="csv" type="button">Download these numbers</button></div>
-<p class="small">A scan is counted, not a person: someone who scans twice counts twice. People who only saw the ad are not included.</p>
+
+<div class="next"><h2>What to do next</h2><ol id="todo"></ol><p class="small">These ideas come from the numbers above. Talk to UQA before you change anything.</p></div>
+
+<div class="value"><div><h2>How much money did it bring?</h2><p>Fill in one or both boxes. Your answers stay on your device.</p><div class="money"><label>One customer usually spends (₹)<input id="avg" type="number" min="0" max="10000000" step="1" inputmode="numeric" placeholder="For example 300"></label><label>You paid for this campaign (₹)<input id="paid" type="number" min="0" max="1000000000" step="1" inputmode="numeric" placeholder="If you know it"></label></div></div><div id="worth" aria-live="polite"></div></div>
+
+<div class="open end"><button class="btn gold" id="pdf" type="button">Download PDF report</button></div>
+<details><summary>See all the numbers in a table</summary><div class="scroll"><table><thead><tr><th scope="col">Type of ad</th><th scope="col">Place</th><th scope="col">Scanned</th><th scope="col">Opened the offer</th><th scope="col">Used the offer</th><th scope="col">Used, out of 100 scans</th></tr></thead><tbody id="rows"></tbody></table></div><div class="open"><button class="btn line" id="csv" type="button">Download these numbers</button><button class="btn line" id="tpl" type="button">Get a blank campaign file</button></div></details>
+<p class="small">We count scans and offers used, not people. If one person scans twice, that counts as two. People who saw the ad but did not scan are not counted.</p>
 </section></main>
 <div id="tip" role="status" hidden></div>
 <footer class="rfoot"><div class="wrap"><p>Questions about your numbers? Call <a href="tel:+917518987201">+91 75189 87201</a> or email <a href="mailto:uniquequalityadvertisers@gmail.com">uniquequalityadvertisers@gmail.com</a></p><p class="small">© 2026 Unique Quality Advertisers. All rights reserved.</p></div></footer>
-<script src="side.js?v=4"></script><script src="report.js?v=3"></script>
+<script src="side.js?v=4"></script><script src="report.js?v=4"></script>
 </body></html>
