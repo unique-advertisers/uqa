@@ -20,11 +20,11 @@ const woof = t => {
 const W = $('walker'); let barkT;
 const bark = loud => {
   W.classList.add('bark'); clearTimeout(barkT); barkT = setTimeout(() => W.classList.remove('bark'), 900);
-  dispatchEvent(new Event('kukur-bark')); $('burst').classList.add('on'); setTimeout(() => $('burst').classList.remove('on'), 650);
+  dispatchEvent(new Event('kukur-bark')); $('burst')?.classList.add('on'); setTimeout(() => $('burst')?.classList.remove('on'), 650);
   if (loud || sound) try { ac ??= new (window.AudioContext || webkitAudioContext)(); ac.resume(); woof(ac.currentTime + .02); woof(ac.currentTime + .32); } catch {}
 };
 addEventListener('kukur-caught', () => bark(false));
-for (const id of ['walker', 'heroBark', 'hero3d', 'stage', 'studio']) $(id).addEventListener('click', () => bark(true));
+for (const id of ['walker', 'heroBark', 'hero3d', 'studio']) $(id)?.addEventListener('click', () => bark(true));
 $('sound').onclick = e => { sound = !sound; e.target.setAttribute('aria-pressed', sound); e.target.textContent = 'Bark sound: ' + (sound ? 'on' : 'off'); if (sound) bark(true); };
 setInterval(() => { if (!document.hidden && !still) bark(false); }, 9000);
 
@@ -67,14 +67,9 @@ const chips = (box, names, fn) => {
   fn(0);
 };
 
-/* Tracking sample */
-const T = [['Bikes', 84, 31, 9, 'Seen by many, scanned mostly when parked. A short code people can remember helps.'], ['Autos', 126, 44, 12, 'Passengers and people at signals have a little longer to read.'], ['Shop counters', 212, 118, 41, 'People are standing still, so more of them finish the scan.'], ['Avatar videos', 340, 96, 27, 'Good for attention. Test the first two seconds of each video.']];
-chips($('trackTabs'), T.map(t => t[0]), i => { const t = T[i]; $('tName').textContent = t[0]; $('tNote').textContent = t[4];
-  $('tBars').innerHTML = ['Scans or taps', 'Offers opened', 'Offers used'].map((n, k) => `<div class="bar"><span>${n}</span><span><i style="width:${t[k + 1] / 3.4}%"></i></span><span>${t[k + 1]}</span></div>`).join(''); });
-
 /* Outfits */
 const O = [['Captain Offer', 'A caped deal-hunter for discounts, coupons and launch days.'], ['Chef Kukur', 'Tastes everything first. Made for cafés, cloud kitchens and food brands.'], ['Techie Kukur', 'Glasses and an ID card, for apps, IT firms and hiring drives.'], ['Cricket Kukur', 'Match-day energy in plain colours, with no team logos to license.'], ['Kite Kukur', 'A Sankranti special for sky-high offers.']];
-chips($('outfits'), O.map(o => o[0]), i => { $('oName').textContent = O[i][0]; $('oText').textContent = O[i][1]; window.kukurOutfit = i; dispatchEvent(new Event('kukur-outfit')); });
+if ($('outfits')) chips($('outfits'), O.map(o => o[0]), i => { $('oName').textContent = O[i][0]; $('oText').textContent = O[i][1]; window.kukurOutfit = i; dispatchEvent(new Event('kukur-outfit')); });
 
 /* Original avatar faces */
 const A = {
@@ -93,26 +88,21 @@ const H = {
   astronaut: ['astronaut', '<circle cx="100" cy="100" r="82" fill="#bfe6ee" fill-opacity=".25" stroke="#fff" stroke-width="10"/>', 'apps and new launches', 'Launching from Koramangala in three, two, one.'],
   teacher: ['teacher', '<path d="M100 16l66 24-66 24-66-24Z" fill="#16233f"/><path d="M152 44v26" stroke="#ffc414" stroke-width="5"/>', 'coaching and edtech', 'Homework: scan this before Friday.']
 };
-const M = ['shy but brilliant', 'always late, never wrong', 'dramatic about small things', 'speaks in film-style dialogue', 'proud of one terrible dance move', 'polite until someone mentions full price'];
-const P = ['from Church Street', 'from a Majestic bus stand', 'who lives in a Whitefield lift lobby', 'from a Jayanagar rooftop', 'who knows every Indiranagar shortcut', 'raised in an HSR cloud kitchen'];
 let fid = 0;
 const face = (a, h) => { const [n, c, back, front] = A[a], k = 'f' + fid++, w = a === 'owl' ? 22 : 16;
   const eye = (x, s) => `<g transform="translate(${x} 94)"><ellipse rx="${w}" ry="${w + 4}" fill="#fff" stroke="#16233f" stroke-width="3"/><ellipse cx="${s}" cy="1" rx="11" ry="15" fill="url(#${k}i)"/><ellipse cx="${s}" cy="2" rx="5" ry="8" fill="#0d1428"/><circle cx="${s + 4}" cy="-6" r="4.5" fill="#fff"/><circle cx="${s - 4}" cy="8" r="2.2" fill="#fff"/><path d="M${-w - 3} ${-w * .55}Q0 ${-w - 14} ${w + 3} ${-w * .55}" fill="none" stroke="#16233f" stroke-width="6" stroke-linecap="round"/></g>`;
   return `<svg class="face" viewBox="0 0 200 200" role="img" aria-label="${n} the ${H[h][0]}"><defs><linearGradient id="${k}i" x2="0" y2="1"><stop stop-color="#123a8a"/><stop offset="1" stop-color="#59c3f0"/></linearGradient><clipPath id="${k}c"><circle cx="100" cy="104" r="58"/></clipPath></defs><circle cx="100" cy="100" r="96" fill="#bfe6ee"/><path d="M4 100a96 96 0 0 0 192 0L100 128Z" fill="#8fcfe0"/><g stroke="#16233f" stroke-width="4" stroke-linejoin="round">${back.replaceAll('C', c)}<circle cx="100" cy="104" r="58" fill="${c}"/></g><path clip-path="url(#${k}c)" d="M150 30Q178 120 60 164L170 180Z" fill="#16233f" opacity=".22"/><path d="M58 78q8-18 24-24" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/>${eye(77, 2)}${eye(123, -2)}${front}<g stroke="#16233f" stroke-width="3" stroke-linejoin="round">${H[h][1]}</g></svg>`; };
-let prev = '';
-const gen = () => { let a, h; do { a = pick(Object.keys(A)); h = pick(Object.keys(H)); } while (a + h === prev); prev = a + h;
-  $('gFace').innerHTML = face(a, h); $('gName').textContent = `${A[a][0]} the ${H[h][0]}`; $('gText').textContent = `A ${a} ${pick(P)}, ${pick(M)}. Best for ${H[h][2]}.`; $('gLine').textContent = `“${H[h][3]}”`; };
-$('gNew').onclick = gen; gen();
-$('faces').innerHTML = [['cat', 'detective', 'Hunts for hidden deals'], ['elephant', 'chef', 'Never forgets an order'], ['parrot', 'dj', 'Repeats your jingle'], ['monkey', 'rider', 'Takes every shortcut'], ['squirrel', 'astronaut', 'Saves up for launch day'], ['owl', 'teacher', 'Explains it by midnight']].map(f => `<li>${face(f[0], f[1])}<h3>${A[f[0]][0]} the ${H[f[1]][0]}</h3><p>${f[2]}</p></li>`).join('');
-
-/* Hero idea card and ticker */
+/* Hero idea card and ticker (home page) */
+if ($('iPic')) {
 const IDEAS = [['monkey', 'rider', 'The same street, every day', 'Riders repeat one short loop until people know your name.'], ['cat', 'detective', 'Find the hidden bike', 'Scan five branded bikes around the area to win.'], ['elephant', 'chef', 'A coupon from next door', 'Two businesses send customers to each other.'], ['owl', 'teacher', 'Ask the expert avatar', 'Your specialist explains one thing in 30 seconds.']];
 let idea = 0; const showIdea = n => { idea = (n + IDEAS.length) % IDEAS.length; const d = IDEAS[idea]; $('iPic').innerHTML = face(d[0], d[1]); $('iName').textContent = d[2]; $('iText').textContent = d[3]; $('iBars').innerHTML = IDEAS.map((_, i) => `<i class="${i <= idea ? 'on' : ''}"></i>`).join(''); };
 $('iPrev').onclick = () => showIdea(idea - 1); $('iNext').onclick = () => showIdea(idea + 1); showIdea(0);
 const paw = '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="6" ry="5"/><circle cx="4.5" cy="10" r="2.6"/><circle cx="9.5" cy="5.5" r="2.6"/><circle cx="14.5" cy="5.5" r="2.6"/><circle cx="19.5" cy="10" r="2.6"/></svg>';
 $('tick').innerHTML = Array(4).fill(['Bikes', 'Autos', 'AI avatars', 'Bhow bhow!', 'Shop counters', 'Cabs', 'Festival offers', 'QR tracking'].map(w => `<span>${w}</span>${paw}`).join('')).join('');
+}
 
-/* Estimator: campaign size only, never a price */
+/* Estimator (home page): campaign size only, never a price */
+if ($('est')) {
 const C = [['bikes', 'Bikes', 1], ['autos', 'Autos', 0], ['cabs', 'Cabs', 0], ['shops', 'Shop counters', 0], ['video', 'AI avatar videos', 1], ['creator', 'Creator avatars', 0]];
 $('eCh').innerHTML = C.map(c => `<label class="check" for="c-${c[0]}"><input type="checkbox" id="c-${c[0]}"${c[2] ? ' checked' : ''}>${c[1]}</label>`).join('');
 const TIP = { shop: 'Start with shop counters and one nearby bike loop.', startup: 'Keep to one area first, then grow from the channel that worked.', it: 'Pair autos near tech parks with an expert avatar on LinkedIn.', big: 'Run two messages in two areas before going citywide.' };
@@ -134,6 +124,7 @@ const est = () => {
 };
 $('est').addEventListener('input', est); $('est').addEventListener('submit', e => e.preventDefault()); est();
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(brief); $('copied').textContent = 'Brief copied.'; } catch { $('copied').textContent = 'Your browser blocked copying. Select the text above instead.'; } };
+}
 
 /* AI Chat Bot - Kukur: matches questions to prepared answers. No account or key needed. */
 const K = [
@@ -151,7 +142,8 @@ const K = [
   [/contact|call|phone|email|whatsapp|talk/i, 'Call +91 75189 87201 or email nikhil3nika@gmail.com. You can also send your brief from the estimator.', 'contact-us'],
   [/kukur|dog|bark|bhow|who are you/i, 'I am Kukur. My name is the Bhojpuri word for dog. Bhow bhow!'],
   [/^(hi|hello|hey|namaste|namaskara)\b/i, 'Bhow! What kind of business do you have: a shop, a startup, an IT firm or a big company?']];
-const say = (t, me, to) => { const p = document.createElement('p'); p.textContent = t; if (me) p.className = 'me'; if (to) { const a = document.createElement('a'); a.href = '#' + to; a.textContent = 'Show me'; p.append(' ', a); } $('log').append(p); $('log').scrollTop = 1e6; };
+const PAGE = { shops: 'who-we-help.html#shops', startups: 'who-we-help.html#startups', it: 'who-we-help.html#it', big: 'who-we-help.html#big', track: 'report.html' }; // sections that live on other pages
+const say = (t, me, to) => { const p = document.createElement('p'); p.textContent = t; if (me) p.className = 'me'; if (to) { const a = document.createElement('a'); a.href = $(to) ? '#' + to : PAGE[to] || 'index.html#' + to; a.textContent = 'Show me'; p.append(' ', a); } $('log').append(p); $('log').scrollTop = 1e6; };
 const prepared = q => { const k = K.find(k => k[0].test(q)); k ? say(k[1], false, k[2]) : say('I do not have an answer for that yet. Call +91 75189 87201 or email nikhil3nika@gmail.com and the team will help.', false, 'contact-us'); };
 const past = []; let waiting = false;
 const ask = async q => {
@@ -196,4 +188,9 @@ document.querySelectorAll('main > section[id]').forEach(s => gspot.observe(s));
 /* Moving pictures: run only while they are on screen */
 { const pics = document.querySelectorAll('.anim'), b = document.getElementById('still'), io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
   pics.forEach(p => io.observe(p));
-  b.onclick = () => { const off = document.body.classList.toggle('still'); b.setAttribute('aria-pressed', off); b.textContent = off ? 'Play pictures' : 'Pause pictures'; }; }
+  if (b) b.onclick = () => { const off = document.body.classList.toggle('still'); b.setAttribute('aria-pressed', off); b.textContent = off ? 'Play pictures' : 'Pause pictures'; }; }
+
+/* A link to a section (from another page or shared) lands on it once the page has settled */
+{ let moved = false; for (const n of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(n, () => moved = true, { once: true, passive: true });
+  const land = () => { const id = location.hash.slice(1); if (id && !moved) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }); };
+  addEventListener('load', () => (document.fonts?.ready ?? Promise.resolve()).then(() => setTimeout(land, 60))); }
