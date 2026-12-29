@@ -55,7 +55,7 @@ const draw = () => { if (gl.isContextLost()) return; gl.viewport(0, 0, c.width, 
   if (old && mix < 1) put(old.n, HEAD, 1, hx, old, lid(old)); if (cur) put(cur.n, HEAD, old ? mix : 1, hx, cur, lid(cur)); };
 
 function frame(now) {
-  requestAnimationFrame(frame); const dt = Math.min(.05, (now - before) / 1000); before = now; if (!on || document.hidden || flat) return; if (!still) t += dt; upload();
+  requestAnimationFrame(frame); const dt = Math.min(.05, (now - before) / 1000); before = now; if (!on || document.hidden || flat || document.documentElement.classList.contains('menu')) return; if (!still) t += dt; upload();
   P.x ||= W * .3; P.y ||= H * .3; if (!paused && now - last > 2600) { lap += dt * .75; const e = 1 - Math.exp(-2.5 * dt); P.x += (X + S * (.5 + .62 * Math.cos(lap)) - P.x) * e; P.y += (Y + S * (.36 + .24 * Math.sin(lap * 1.7)) - P.y) * e; }
   const b = (now - bark) / 1000, barks = b < .75, open = barks ? Math.abs(Math.sin(b * 8.4)) : 0; let yt = lim(-.846, (P.x - X - S * .5) / (S * .72), .846), pt = lim(-.34, -(P.y - Y - S * .34) / (S * .95), .34); if (barks) { yt *= .15; pt = .17; }
   // a spring: quick to answer, soft to stop

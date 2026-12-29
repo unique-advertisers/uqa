@@ -171,18 +171,14 @@ $('chatBtn').onclick = () => open($('chat').hidden); $('chatX').onclick = () => 
 /* Show which part of the page you are in */
 const links = [...document.querySelectorAll('nav a[href^="#"]')], spot = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => { const on = l.hash === '#' + e.target.id; l.classList.toggle('here', on); on ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); }); }), { rootMargin: '-40% 0px -55%' });
 document.querySelectorAll('main > section[id]').forEach(s => spot.observe(s));
-const groups = [...document.querySelectorAll('nav details')], gspot = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) groups.forEach(g => g.classList.toggle('here', g.dataset.for.split(' ').includes(e.target.id))); }), { rootMargin: '-40% 0px -55%' });
+const groups = [...document.querySelectorAll('header nav details')], gspot = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) groups.forEach(g => g.classList.toggle('here', g.dataset.for.split(' ').includes(e.target.id))); }), { rootMargin: '-40% 0px -55%' });
 document.querySelectorAll('main > section[id]').forEach(s => gspot.observe(s));
 
-/* Top menu: one list open at a time; closes after a choice, a click outside or Escape */
-{ const nav = document.getElementById('nav'), mb = document.getElementById('menuBtn');
-  const shut = keep => groups.forEach(g => { if (g !== keep) g.open = false; });
-  const menu = o => { nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
+/* Top menu: one list open at a time; closes after a choice, a click outside or Escape (the side menu is in side.js) */
+{ const shut = keep => groups.forEach(g => { if (g !== keep) g.open = false; });
   groups.forEach(g => g.addEventListener('toggle', () => { if (g.open) shut(g); }));
-  mb.onclick = () => menu(!nav.classList.contains('open'));
-  nav.addEventListener('click', e => { if (e.target.closest('a')) { shut(); menu(false); } });
-  addEventListener('click', e => { if (!e.target.closest('header')) { shut(); menu(false); } });
-  addEventListener('keydown', e => { if (e.key !== 'Escape') return; const g = groups.find(g => g.open); if (g) { shut(); g.firstElementChild.focus(); } else if (nav.classList.contains('open')) { menu(false); mb.focus(); } }); }
+  addEventListener('click', e => { if (!e.target.closest('header') || e.target.closest('nav a')) shut(); });
+  addEventListener('keydown', e => { const g = e.key === 'Escape' && groups.find(g => g.open); if (g) { shut(); g.firstElementChild.focus(); } }); }
 
 /* Moving pictures: run only while they are on screen */
 { const pics = document.querySelectorAll('.anim'), b = document.getElementById('still'), io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));

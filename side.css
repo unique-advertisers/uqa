@@ -1,0 +1,23 @@
+/* Side menu */
+#menuBtn,.bars{flex:none;display:grid;align-content:center;justify-items:center;gap:5px;width:44px;height:44px;min-height:0;padding:0;margin:0;border:0;border-radius:99px;background:none;cursor:pointer;order:0}#menuBtn:hover,.bars:hover{background:#ffffff1f}#menuBtn i,.bars i{width:21px;height:2.500px;border-radius:2px;background:#fff}
+#side{position:fixed;inset:0 auto 0 0;width:min(304px,86vw);height:100dvh;max-width:none;max-height:none;margin:0;padding:0 12px 20px;border:0;overflow:auto;overscroll-behavior:contain;background:#081c22;color:#fff;transform:translate3d(-102%,0,0);transition:transform .26s cubic-bezier(.22,.8,.3,1);will-change:transform;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+#side.in{transform:none}#side::backdrop{background:#04121799;opacity:0;transition:opacity .26s}#side.in::backdrop{opacity:1}html.menu{overflow:hidden}
+#side .bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;margin:0 -12px;padding:14px 16px 10px;background:#081c22}#side .bar b{font:400 22px/1 var(--d)}
+#side nav{display:block;width:auto;margin:0;padding:0;overflow:visible}#side nav a,#side .fam>button{display:flex;align-items:center;gap:18px;width:100%;min-height:46px;padding:8px 14px;border:0;border-radius:14px;background:none;color:#fff;font:400 17px/1.25 Mukta,system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer;white-space:normal}
+#side nav a:hover,#side .fam>button:hover{background:#ffffff17}#side nav a.on{background:#ffffff26;font-weight:700}#side nav span{flex:1}#side nav svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
+#side .chev{transition:transform .22s}#side .shown .chev{transform:rotate(180deg)}
+#side .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s cubic-bezier(.22,.8,.3,1)}#side .shown>.fold{grid-template-rows:1fr}#side .fold>div{overflow:hidden;position:relative;padding-left:22px}#side .fold>div::before{content:"";position:absolute;left:25px;top:2px;bottom:23px;width:10px;border:solid #ffffff4d;border-width:0 0 1.500px 1.500px;border-radius:0 0 0 10px}#side .fold a{gap:14px;margin-left:14px;width:calc(100% - 14px);min-height:44px;font-size:16px}
+#side .btn{display:flex;justify-content:center;margin:18px 4px 0;border-radius:99px;background:var(--y);border-color:var(--y);color:var(--g)}#side :focus-visible{outline:3px solid var(--y);outline-offset:-3px}
+@media(max-width:1100px){header #nav{display:none}header:not(.report header){justify-content:flex-start}}.report header #menuBtn{margin-right:-4px}
+@media(prefers-reduced-motion:reduce){#side,#side::backdrop,#side .fold,#side .chev{transition:none}}
+@media(max-width:480px){.report header nav{display:none}}
+/* Header links on small screens */
+header .row2{display:none}
+@media(max-width:1100px){html{scroll-padding-top:138px}header,.report header{flex-wrap:wrap!important;border-radius:24px!important;padding-bottom:0!important}
+header .row2{display:flex!important;order:9;flex:0 0 calc(100% + 32px);width:auto;gap:4px;margin:0 -16px;padding:0 10px 4px;overflow-x:auto;scrollbar-width:none;border-top:1px solid #ffffff24;border-radius:0 0 22px 22px;-webkit-mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 26px),transparent);mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 26px),transparent)}.row2::-webkit-scrollbar{display:none}
+.row2 a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 11px;color:#fff;font-size:16px;font-weight:600;text-decoration:none}.row2 a[aria-current]{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:6px}.row2 :focus-visible{outline-offset:-3px}}
+@media(min-width:761px) and (max-width:1100px){header .row2{justify-content:safe center}}
+/* Room for the taller header on small screens */
+@media(max-width:1100px){.intro,.faq{padding-top:238px}.report .top{padding-top:158px}.word{top:clamp(142px,19vh,190px)}}
+@media(max-width:760px){.hero h1{padding-top:148px}.word{top:258px}}
+@media(max-width:1100px){header,.report header{overflow:hidden;padding:7px 14px 0 18px!important}}
