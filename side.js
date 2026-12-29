@@ -9,13 +9,13 @@
     shop: '<path d="M5 11v9h14v-9M3.500 9 5 4h14l1.500 5a2.800 2.800 0 0 1-5.600 0 2.900 2.900 0 0 1-5.800 0 2.800 2.800 0 0 1-5.600 0zM10 20v-5h4v5"/>', rocket: '<path d="M9 15c0-6 3-10 9.500-10.500C18 11 15 14.500 9 15zM9 15l-3-1 2.500-4M9 15l1 3 4-2.500M5 19l2-2"/>', code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.500 5.500l-3 13"/>', city: '<path d="M4 20V8h6v12M10 20V4h9v16M3 20h18M7 11.500v.1M7 15v.1M13 8v.1M16 8v.1M13 12v.1M16 12v.1M13 16v.1M16 16v.1"/>'
   };
   /* Login lives on Cloudflare, because GitHub can only show pages */
-  const CLOUD = 'https://uqa.uqa-chat.workers.dev', here = location.origin === CLOUD, LOGIN = here ? 'account.html' : CLOUD + '/account', PRIVACY = here ? 'privacy.html' : CLOUD + '/privacy';
+  const CLOUD = 'https://uqa.uqa-chat.workers.dev', here = location.origin === CLOUD, LOGIN = here ? 'account.html' : CLOUD + '/account', SIGNUP = LOGIN + '#signup', PRIVACY = here ? 'privacy.html' : CLOUD + '/privacy';
   const LIST = [
     ['Home', 'index.html', 'home'],
     ['About UQA', 'about', [['What we are', 'index.html#are', 'id'], ['What we do', 'index.html#do', 'horn'], ['Our 4 ad channels', 'index.html#channels', 'four'], ['What we give you', 'index.html#give', 'gift'], ['Why choose UQA', 'index.html#why', 'star'], ['How it works', 'index.html#how', 'steps'], ['Environment-friendly ads', 'index.html#eco', 'leaf']]],
     ['Who we help', 'people', [['All business sizes', 'who-we-help.html', 'people'], ['Local shops', 'who-we-help.html#shops', 'shop'], ['Startups', 'who-we-help.html#startups', 'rocket'], ['IT firms', 'who-we-help.html#it', 'code'], ['Big companies', 'who-we-help.html#big', 'city']]],
     ['Avatars', 'face', [['Create your own avatar', 'index.html#create', 'brush'], ['Dress Kukur', 'index.html#avatars', 'face'], ['Avatars in the street', 'index.html#street', 'walk']]],
-    ['My advertisement', 'report.html', 'chart'], ['Questions', 'questions.html', 'ask'], ['Contact', 'index.html#contact-us', 'phone'], ['Log in', LOGIN, 'id']
+    ['My advertisement', 'report.html', 'chart'], ['Questions', 'questions.html', 'ask'], ['Contact', 'index.html#contact-us', 'phone'], ['Log in', LOGIN, 'id'], ['Sign up free', SIGNUP, 'star']
   ];
   const page = location.pathname.split('/').pop().replace(/(\.html)?$/, '.html').replace(/^\.html$/, 'index.html'), root = document.documentElement, btn = document.getElementById('menuBtn');
   const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -28,14 +28,19 @@
   /* Small screens: the header links sit in a row under the logo, next to the three-line menu */
   const row = document.createElement('nav'); row.className = 'row2'; row.setAttribute('aria-label', 'Main links');
   row.innerHTML = [['Home', 'index.html'], ['About UQA', 'index.html#what'], ['Who we help', 'who-we-help.html'], ['Avatars', 'index.html#avatars'], ['My advertisement', 'report.html'], ['Questions', 'questions.html'], ['Contact', 'index.html#contact-us']].map(([t, h]) => { const [p, id] = h.split('#'), same = p === page; return `<a href="${same ? '#' + (id || (p === 'index.html' ? 'top' : 'main')) : h}"${same && !id ? ' aria-current="page"' : ''}>${t}</a>`; }).join('');
-  document.querySelector('header').append(row); { const on = row.querySelector('[aria-current]'); if (on) row.scrollLeft = on.offsetLeft - 16; }
+  document.querySelector('header').append(row);
 
   /* Small icons on the links at the bottom of every page */
   { const f = document.querySelector('footer .links') || document.querySelector('footer .small'); if (f && !f.querySelector('a[href^="account"]')) for (const [t, h] of [['Log in', LOGIN], ['Privacy', PRIVACY]]) { const a = document.createElement('a'); a.href = h; a.textContent = t; f.append(' ', a); } }
   const FOOT = { 'index.html': 'home', 'who-we-help.html': 'people', 'report.html': 'chart', 'questions.html': 'ask', 'account.html': 'id', 'privacy.html': 'lock' };
   document.querySelectorAll('footer a').forEach(a => { const h = a.getAttribute('href'), n = h.startsWith('tel:') ? 'phone' : h.startsWith('mailto:') ? 'mail' : FOOT[h] || (h === LOGIN ? 'id' : h === PRIVACY ? 'lock' : ''); if (n) { a.classList.add('ico'); a.insertAdjacentHTML('afterbegin', svg(n)); } });
 
-  if (page !== 'account.html') { const a = document.createElement('a'); a.className = 'login'; a.href = LOGIN; a.textContent = 'Log in'; const b = document.querySelector('header > .btn'); if (b) b.before(a); else row.before(a); }
+  /* Log in and Sign up in the header. On phones there is no room for both, so Sign up leads the row under the logo */
+  if (page !== 'account.html') {
+    const make = (t, h, c) => { const a = document.createElement('a'); a.className = c; a.href = h; a.textContent = t; return a; }, b = document.querySelector('header > .btn') || row;
+    b.before(make('Log in', LOGIN, 'login'), make('Sign up', SIGNUP, 'login signup')); row.prepend(make('Sign up', SIGNUP, 'signup'));
+  }
+  { const on = row.querySelector('[aria-current]'), first = row.querySelector('.signup'); if (on) row.scrollLeft = on.offsetLeft - 16 - (first ? first.offsetWidth + 40 : 0); }
 
   const quick = matchMedia('(prefers-reduced-motion:reduce)');
   const fold = (g, open) => { g.classList.toggle('shown', open); g.firstElementChild.setAttribute('aria-expanded', open); g.lastElementChild.inert = !open; };
