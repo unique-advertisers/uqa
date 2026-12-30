@@ -1,5 +1,5 @@
 // Add your public contact details here. Leave blank to hide the button.
-const CONTACT = { whatsapp: '', phone: '+917518987201', email: 'uniquequalityadvertisers@gmail.com' }; // whatsapp: country code and number, digits only
+const CONTACT = { whatsapp: '917518987201', phone: '+917518987201', email: 'uniquequalityadvertisers@gmail.com' }; // whatsapp: country code and number, digits only
 {
 const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -152,8 +152,8 @@ const est = () => {
   $('rTip').textContent = TIP[ty]; $('copied').textContent = '';
   brief = `Campaign brief for UQA\nBusiness: ${$('eType').selectedOptions[0].text}\nLength: ${time}\nArea: ${area}\n` + L.map(l => `- ${l[0]} ${l[1]}`).join('\n') + (on('street') && mine ? `\nAvatar: ${mine}` : '');
   const q = encodeURIComponent(brief), box = $('contact'); box.textContent = '';
-  const link = (href, text) => { const a = document.createElement('a'); a.className = 'btn dark'; a.href = href; a.textContent = text; box.append(a, ' '); };
-  if (CONTACT.whatsapp) link(`https://wa.me/${CONTACT.whatsapp}?text=${q}`, 'Send on WhatsApp'); if (CONTACT.email) link(`mailto:${CONTACT.email}?subject=Campaign%20brief&body=${q}`, 'Send by email'); if (CONTACT.phone) link('tel:' + CONTACT.phone, 'Call us');
+  const link = (href, text) => { const a = document.createElement('a'); a.className = 'btn dark'; a.href = href; a.textContent = text; if (/^https/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } box.append(a, ' '); };
+  if (CONTACT.whatsapp) link(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Hello UQA, I want an estimate for my business.\n\n')}${q}`, 'Send on WhatsApp'); if (CONTACT.email) link(`mailto:${CONTACT.email}?subject=Campaign%20brief&body=${q}`, 'Send by email'); if (CONTACT.phone) link('tel:' + CONTACT.phone, 'Call us');
 };
 $('est').addEventListener('input', est); $('est').addEventListener('submit', e => e.preventDefault()); est();
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(brief); $('copied').textContent = 'Brief copied.'; } catch { $('copied').textContent = 'Your browser blocked copying. Select the text above instead.'; } };
@@ -177,7 +177,8 @@ document.querySelectorAll('main > section[id]').forEach(s => gspot.observe(s));
 /* Moving pictures: run only while they are on screen */
 { const pics = document.querySelectorAll('.anim'), b = document.getElementById('still'), io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
   pics.forEach(p => io.observe(p));
-  if (b) b.onclick = () => { const off = document.body.classList.toggle('still'); b.setAttribute('aria-pressed', off); b.textContent = off ? 'Play pictures' : 'Pause pictures'; }; }
+  if (b) b.onclick = () => { const off = document.body.classList.toggle('still'); b.setAttribute('aria-pressed', off); b.textContent = off ? 'Play pictures' : 'Pause pictures'; };
+  if (b && location.hostname === 'uqa.uqa-chat.workers.dev') fetch('/api/me').then(r => r.ok ? r.json() : null).then(u => { if (u && (u.role || u.user?.role) === 'owner') b.hidden = false; }).catch(() => {}); } // only the owner sees the pause button
 
 /* A link to a section (from another page or shared) lands on it once the page has settled. A refresh always starts at the top. */
 const refreshed = performance.getEntriesByType('navigation')[0]?.type === 'reload';

@@ -208,3 +208,8 @@ nav details>div{background:#081c22;border-color:#ffffff2e}nav details>div a:hove
 @media(min-width:761px) and (max-width:1100px) and (max-height:620px){.word{display:none}.hero{min-height:680px}.hero .copy{top:152px;bottom:auto}}
 @media(max-width:350px){header .login{padding:4px 11px;font-size:15px;min-height:40px}header:not(.report header){gap:6px;padding-inline:10px!important}header .row2{margin-inline:-10px;flex-basis:calc(100% + 20px)}header .brand{zoom:.84}}
 @media(max-width:300px){header .brand{zoom:.6}header .login{padding:4px 8px;font-size:14px}}
+/* Contact card under "Kukur is watching"; on phones it follows the main buttons */
+.reach{bottom:84px;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 16px;color:#fff}.reach b{grid-column:1/-1;font-size:16px;line-height:1.25}.reach .btn{justify-content:center;gap:8px;padding:4px 10px;min-height:44px;border-radius:99px;font-size:16px;white-space:nowrap}.reach .gold{grid-column:1/-1}.reach svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:1001px){.watch{bottom:278px}}
+@media(min-width:761px) and (max-width:1000px){.reach{width:auto;grid-template-columns:1fr;padding:8px;border-radius:99px}.reach b{display:none}.reach .btn{width:48px;height:48px;padding:0;font-size:0;gap:0}.reach svg{width:23px;height:23px}}
+@media(max-width:760px){.card.reach{position:relative;right:auto;bottom:auto;width:auto;margin:20px 16px 26px;order:3}}
