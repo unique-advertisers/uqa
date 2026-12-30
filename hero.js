@@ -1,6 +1,7 @@
 // The first screen: Kukur's pre-lit pictures, turned smoothly between angles with the depth saved for each one.
 const $ = i => document.getElementById(i), el = $('hero3d'), hero = $('top'), offer = $('offer'), eve = hero.querySelector('.eve'), still = matchMedia('(prefers-reduced-motion:reduce)').matches, lite = innerWidth < 760 || navigator.connection?.saveData;
-const DIR = 'kukur/', V = '?v=1', NY = 19, NP = 5, SY = .094, SP = .17, GX = 48, GY = 36, NV = (GX + 1) * (GY + 1), TAN = 1.12 / 9, HEAD = [.1, 0, .78, .58];
+const DIR = lite ? 'kukur/s/' : 'kukur/', V = '?v=1', NY = 19, NP = 5, SY = .094, SP = .17, GX = 48, GY = 36, NV = (GX + 1) * (GY + 1), TAN = 1.12 / 9, HEAD = [.1, 0, .78, .58];
+const calm = f => { const go = () => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 200); document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true }); }; // extras wait until the page itself has loaded
 const hn = (j, i) => `h${j}-${String(i).padStart(2, '0')}`, two = i => String(i).padStart(2, '0'), lim = (a, v, b) => Math.max(a, Math.min(b, v));
 let c = document.createElement('canvas'), W = 1, H = 1, D = 1, S = 1, X = 0, Y = 0, OX = 0, OY = 0, on = true, gl, flat = null; el.append(c); const img = $('still3d'); // the plain picture: there from the start, and whenever the moving one cannot run
 // BENGALURU stays readable: whole when it clears his head, otherwise parted around him
@@ -78,13 +79,13 @@ const watch = f => { if (window.ResizeObserver) new ResizeObserver(f).observe(el
 // first the resting picture, then the angles nearest to it, a few at a time
 const first = ['roof', 'body', 'tail3', hn(2, 9)];
 fit(); watch(fit);
-Promise.all([get(DIR + 'depth.bin' + V).then(r => r.arrayBuffer()), ...first.map(file)]).then(async ([depth]) => {
+Promise.all([get('kukur/depth.bin' + V).then(r => r.arrayBuffer()), ...first.map(file)]).then(async ([depth]) => {
   depth = new Uint8Array(depth); start(depth);
   // phones take the graphics away when you switch apps: show the plain picture, then carry on when they come back
   c.addEventListener('webglcontextlost', e => { e.preventDefault(); rest('graphics were reset'); });
   c.addEventListener('webglcontextrestored', async () => { try { for (const o of [tex, busy]) for (const k in o) delete o[k]; queue.length = 0; old = null; start(depth); const keep = Object.keys(files).filter(n => fixed(n) && files[n].blob); await Promise.all(keep.map(unpack)); while (queue.length) upload(); cur = { i: 9, j: 2, n: hn(2, 9) }; mix = 1; flat = null; fit(); draw(); hero.classList.add('ready'); } catch (e) { rest(e); } }); document.fonts?.ready.then(fit); new IntersectionObserver(e => on = e[0].isIntersecting).observe(el);
   await Promise.all(first.map(unpack)); while (queue.length) upload(); if (first.some(n => !tex[n])) throw new Error('Pictures could not be opened'); cur = { i: 9, j: 2, n: hn(2, 9) }; fit(); draw(); hero.classList.add('ready'); performance.mark('kukur-ready'); requestAnimationFrame(frame);
-  const l = ['k1', 'k2', 'b09']; for (let i = 0; i < 7; i++) if (i !== 3) l.push('tail' + i); const g = [];
+  await new Promise(calm); const l = ['k1', 'k2', 'b09']; for (let i = 0; i < 7; i++) if (i !== 3) l.push('tail' + i); const g = [];
   for (let j = 0; j < NP; j++) for (let i = 0; i < NY; i++) if (!lite || (j % 2 === 0 && i % 2 === 1)) { const far = (i % 3 ? 4 : 0) + (j % 2 ? 3 : 0) + Math.abs(i - 9) / 9; g.push([far, hn(j, i)]); if (j === 2 && i !== 9) g.push([far + 6, 'b' + two(i)]); } l.push(...g.sort((a, b) => a[0] - b[0]).map(x => x[1]));
   const worker = async () => { while (l.length) { const n = l.shift(); await file(n).then(() => fixed(n) && unpack(n)).catch(e => console.warn(e.message)); } }; await Promise.all(Array.from({ length: 6 }, worker));
 }).catch(rest);

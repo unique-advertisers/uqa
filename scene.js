@@ -1,11 +1,12 @@
 /* Kukur's pictures: rendered ahead of time with real fur, so every part of the site shows the same dog. */
-const load = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Picture missing: ' + n)); i.src = `kukur/${n}.webp?v=${n === 'walk' ? 2 : 1}`; });
+const load = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Picture missing: ' + n)); i.src = `kukur/${n}.webp?v=${n === 'walk' ? 3 : 1}`; });
 const bk = { t: -9 }; addEventListener('kukur-bark', () => bk.t = performance.now() / 1000); const barking = () => { const b = performance.now() / 1000 - bk.t; return b < .7 ? Math.abs(Math.sin(b * 9)) : 0; };
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* The outfit studio is built only when the visitor gets close to it. */
 const near = (id, make) => { const el = document.getElementById(id); if (!el) return; const o = new IntersectionObserver(e => { if (!e.some(x => x.isIntersecting)) return; o.disconnect(); Promise.resolve().then(make).catch(e => console.warn('3D scene unavailable: ' + id, e)); }, { rootMargin: '900px' }); o.observe(el); };
 
-load('walk').then(i => { const cut = k => { const c = document.createElement('canvas'); c.width = c.height = 260; c.getContext('2d').drawImage(i, k * 260, 0, 260, 260, 0, 0, 260, 260); return c; }, a = Array.from({ length: 26 }, (_, k) => cut(k)); window.kukurSprites = { walk: a.slice(0, 24), bark: a.slice(24) }; }).catch(e => console.warn('Walking Kukur unavailable', e));
+const calm = f => { const go = () => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 200); document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true }); }; // extras wait until the page itself has loaded
+calm(() => load('walk').then(i => { const cut = k => { const c = document.createElement('canvas'); c.width = c.height = 260; c.getContext('2d').drawImage(i, k * 260, 0, 260, 260, 0, 0, 260, 260); return c; }, a = Array.from({ length: 26 }, (_, k) => cut(k)); window.kukurSprites = { walk: a.slice(0, 24), bark: a.slice(24) }; }).catch(e => console.warn('Walking Kukur unavailable', e)));
 
 near('studio', () => { /* Outfit studio: 24 lit views of each outfit, turned by dragging */
   const el = document.getElementById('studio'), c = document.createElement('canvas'), q = c.getContext('2d'), sets = Array.from({ length: 5 }, () => []), N = 24; el.append(c); let W = 1, H = 1, o = window.kukurOutfit || 0, turn = 21, drag = null, shown = null, prev = null, a = 1, on = false, p = 0, t = 0;

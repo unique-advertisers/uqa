@@ -1,6 +1,6 @@
 // View my advertisement: reads a campaign file on the visitor's own device, draws charts and saves a PDF.
 const $ = i => document.getElementById(i), NS = 'http://www.w3.org/2000/svg', BLUE = '#1f5fd0', INK = '#16233f', MUTE = '#4c5a78', GRID = '#dde5f1', HUES = ['#1f5fd0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17'], REST = '#9aa6bd', SHADE = ['#dbe7fb', '#a9c6f5', '#6f9fea', '#2f6fdc', '#123f96'];
-const JSPDF = ['https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js', 'sha384-en/ztfPSRkGfME4KIm05joYXynqzUgbsG5nMrj/xEFAHXkeZfO3yMK8QQ+mP7p1/'];
+const JSPDF = ['https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js', 'sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3'];
 const num = n => Math.round(n).toLocaleString('en-IN'), DAY = 864e5, day = t => new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' }), full = t => new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
