@@ -40,3 +40,5 @@ html{scroll-padding-top:92px}.intro,.faq{padding-top:180px}.report .top{padding-
 header .login,header .login.signup{background:#fff;border-color:#fff;color:var(--g)}header .login:hover,header .login.signup:hover{background:var(--sky);border-color:var(--sky);color:var(--g)}
 @media(min-width:1101px){header .login{padding-inline:14px}header .login+.login.signup{margin-left:-4px}}
 @media(max-width:760px){.report header #nav,#pdfTop{display:none!important}header .login.signup,header .login.signup:hover{background:var(--y);border-color:var(--y)}}
+/* logged in: the first letter in a ring */
+header .me{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:auto;border:3px solid transparent;border-radius:50%;background:linear-gradient(#101418,#101418) content-box,linear-gradient(#fff,#fff) padding-box,linear-gradient(45deg,#2f6bff,#a9a4ff) border-box;padding:3px;color:#fff;font:700 18px/1 Mukta,sans-serif;text-decoration:none}header .me:hover{filter:brightness(1.15)}@media print{header .me{display:none}}
