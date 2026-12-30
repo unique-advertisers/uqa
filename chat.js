@@ -12,7 +12,7 @@ const K = [
   [/shop|store|kirana|ration|rasan|salon|cafe|restaurant|gym|dukan/i, 'For a local shop, start with a counter QR card and bikes that loop around your neighbourhood.', 'shops'],
   [/costume|crowd|walk(ing)? (avatar|mascot)|street avatar|avatars? (in|on) (the )?street/i, 'Your avatar can walk through busy public places wearing your QR code. We provide the people and the costume, and go only where we have permission.', 'street'],
   [/avatar|influencer|mascot|character|video|reel|social/i, 'We can use me, create an original character, or make an avatar of a real person with their written consent.', 'avatars'],
-  [/track|qr|scan|result|report|roi/i, 'Each ad has its own QR code and coupon code. We count the coupons used, not the scans, and share the numbers with you every week.'],
+  [/track|qr|scan|result|report|roi/i, 'Each ad has its own QR code and coupon code. We count the coupons used and share the numbers with you every week. We can count QR scans too, if you ask before your ads are printed.'],
   [/festival|diwali|holi|ugadi|sankranti|occasion/i, 'Festival campaigns get a themed design and their own coupon. Tick “Add a festival theme” in the estimator.', 'estimate'],
   [/permission|legal|allowed|rto/i, 'Outdoor ads need the right permissions first, so we check that before anything goes on the road.'],
   [/bike|auto|cab|rickshaw|vehicle/i, 'Your ad can go on bikes, autos and cabs. Bikes suit one neighbourhood, and autos cover more of the city.', 'estimate'],
