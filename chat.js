@@ -8,7 +8,7 @@ const K = [
   [/startup|launch|app\b/i, 'For a startup, I would pick one area and one launch day: bikes in the morning, a founder avatar video, then a city hunt.', 'startups'],
   [/\bit\b.*(firm|compan)|tech|software|hiring|hire|engineer/i, 'For IT firms, autos near tech parks and an expert avatar on LinkedIn work well together.', 'it'],
   [/big|enterprise|large|corporate|brand/i, 'Big companies can run a city takeover, own a new mascot, and test two messages in two areas.', 'big'],
-  [/\b(eco|bio\w*|green|earth|environment\w*|sustainab\w*|plastic|seed|cloth|cotton)\b/i, 'For earth-friendly ads, pick seed-paper coupons people can plant, cotton banners in place of plastic flex, or reusable cloth bags with your name. Our goal is biodegradable material for every printed ad, and we tell you what yours is printed on before you book.', 'eco'],
+  [/\b(eco|bio\w*|green|earth|environment\w*|sustainab\w*|plastic|seed|cloth|cotton)\b/i, 'You can ask for seed-paper coupons people can plant, cotton banners in place of plastic flex, or reusable cloth bags with your name. Before you book, we tell you exactly what your ad is printed on.', 'eco'],
   [/shop|store|kirana|ration|rasan|salon|cafe|restaurant|gym|dukan/i, 'For a local shop, start with a counter QR card and bikes that loop around your neighbourhood.', 'shops'],
   [/costume|crowd|walk(ing)? (avatar|mascot)|street avatar|avatars? (in|on) (the )?street/i, 'Your avatar can walk through busy public places wearing your QR code. We provide the people and the costume, and go only where we have permission.', 'street'],
   [/avatar|influencer|mascot|character|video|reel|social/i, 'We can use me, create an original character, or make an avatar of a real person with their written consent.', 'avatars'],

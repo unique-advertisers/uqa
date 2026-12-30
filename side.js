@@ -12,7 +12,7 @@
   const CLOUD = 'https://uqa.uqa-chat.workers.dev', here = location.origin === CLOUD, LOGIN = here ? 'account.html' : CLOUD + '/account', SIGNUP = LOGIN + '#signup', PRIVACY = here ? 'privacy.html' : CLOUD + '/privacy';
   const LIST = [
     ['Home', 'index.html', 'home'],
-    ['About UQA', 'about', [['What we are', 'index.html#are', 'id'], ['What we do', 'index.html#do', 'horn'], ['Our 4 ad channels', 'index.html#channels', 'four'], ['What we give you', 'index.html#give', 'gift'], ['Why choose UQA', 'index.html#why', 'star'], ['How it works', 'index.html#how', 'steps'], ['Environment-friendly ads', 'index.html#eco', 'leaf']]],
+    ['About UQA', 'about', [['What we are', 'index.html#are', 'id'], ['What we do', 'index.html#do', 'horn'], ['Our 4 ad channels', 'index.html#channels', 'four'], ['What we give you', 'index.html#give', 'gift'], ['Why choose UQA', 'index.html#why', 'star'], ['How it works', 'index.html#how', 'steps'], ['Paper and cloth ads', 'index.html#eco', 'leaf']]],
     ['Who we help', 'people', [['All business sizes', 'who-we-help.html', 'people'], ['Local shops', 'who-we-help.html#shops', 'shop'], ['Startups', 'who-we-help.html#startups', 'rocket'], ['IT firms', 'who-we-help.html#it', 'code'], ['Big companies', 'who-we-help.html#big', 'city']]],
     ['Avatars', 'face', [['Create your own avatar', 'index.html#create', 'brush'], ['Dress Kukur', 'index.html#avatars', 'face'], ['Avatars in the street', 'index.html#street', 'walk']]],
     ['My advertisement', 'report.html', 'chart'], ['Questions', 'questions.html', 'ask'], ['Contact', 'index.html#contact-us', 'phone'], ['Log in', LOGIN, 'id'], ['Sign up free', SIGNUP, 'star']
