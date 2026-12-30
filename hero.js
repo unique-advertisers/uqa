@@ -61,7 +61,7 @@ const draw = () => { if (gl.isContextLost()) return; gl.viewport(0, 0, c.width, 
 function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(.05, (now - before) / 1000); before = now; if (!on || document.hidden || flat || document.documentElement.classList.contains('menu')) return; if (!still) t += dt; upload();
   P.x ||= W * .3; P.y ||= H * .3; if (!paused && now - last > 2600) { lap += dt * .75; const e = 1 - Math.exp(-2.5 * dt); P.x += (X + S * (.5 + .62 * Math.cos(lap)) - P.x) * e; P.y += (Y + S * (.36 + .24 * Math.sin(lap * 1.7)) - P.y) * e; }
-  const b = (now - bark) / 1000, barks = b < .75, open = barks ? Math.abs(Math.sin(b * 8.4)) : 0; let yt = lim(-.846, (P.x - X - S * .5) / (S * .72), .846), pt = lim(-.34, -(P.y - Y - S * .34) / (S * .95), .34); if (barks) { yt *= .15; pt = .17; }
+  const b = (now - bark) / 1000, barks = window.kukurBarking?.() || false, open = window.kukurMouth?.() || 0; let yt = lim(-.846, (P.x - X - S * .5) / (S * .72), .846), pt = lim(-.34, -(P.y - Y - S * .34) / (S * .95), .34); if (barks) { yt *= .15; pt = .17; }
   // a spring: quick to answer, soft to stop
   const w = barks ? 24 : 17; for (let i = 0; i < 2; i++) { const h = dt / 2; vy += (w * w * (yt - yaw) - 2 * w * vy) * h; vp += (w * w * (pt - pitch) - 2 * w * vp) * h; yaw += vy * h; pitch += vp * h; }
   const want = near(yaw + vy * .06, pitch + vp * .06, n => files[n]?.blob); if (want) { unpack(want.n); unpack('b' + two(want.i)); }

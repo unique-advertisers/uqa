@@ -28,10 +28,15 @@ footer a.ico{display:inline-flex;align-items:center;gap:8px;vertical-align:middl
 header .login{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:4px 18px;border:2px solid #ffffff8c;border-radius:99px;color:#fff;font-weight:700;text-decoration:none}header .login:hover{background:#fff;color:var(--g)}
 @media(min-width:1101px) and (max-width:1240px){header .login{padding-inline:12px}}@media(max-width:1100px){header .login{margin-left:auto;min-height:44px}}@media print{header .login{display:none}}footer .small a.ico{margin-left:14px}
 header .login.signup{margin-left:0;background:#fff;border-color:#fff;color:var(--g)}header .login.signup:hover{background:var(--sky);border-color:var(--sky)}header .row2 .signup{display:none}
-@media(max-width:560px){header .row2{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}header .login.signup{display:none}header .row2 .signup{position:sticky;left:0;z-index:1;margin-inline:0 8px;box-shadow:0 0 0 10px #0b1e24;min-height:36px;align-self:center;display:inline-flex;align-items:center;background:var(--y);color:var(--g);border-radius:99px;padding:4px 16px;font-weight:700}}
+/* phones: one simple row. Every page link is in the menu on the left. */
+@media(max-width:760px){header .row2{display:none!important}header,.report header{gap:6px!important;padding:7px 8px 7px 4px!important;border-radius:22px!important;flex-wrap:nowrap!important}
+header .brand .full{font-size:10.5px}header .brand .logo{width:80px;height:34px}header .login{padding:4px 11px;font-size:15px;border:0}
+html{scroll-padding-top:92px}.intro,.faq{padding-top:180px}.report .top{padding-top:110px}.hero h1{padding-top:104px}.word{top:214px}}
+@media(max-width:365px){header .login.signup{display:none}}
 /* wide screens: room for Log in, Sign up and the estimate button without squeezing the menu */
 @media(min-width:1101px){header{gap:12px}header nav[aria-label=Main]{gap:13px;flex:none}header nav[aria-label=Main] a,header nav[aria-label=Main] summary{font-size:15.5px}header .login,header>.btn{flex:none;font-size:15.5px}header .login{margin-left:auto;border-color:transparent;padding-inline:10px}header .login.signup{padding-inline:15px}header>.btn{padding-inline:16px}}
 @media(min-width:1101px) and (max-width:1240px){header{gap:8px}header nav[aria-label=Main]{gap:9px}header nav[aria-label=Main] a,header nav[aria-label=Main] summary,header .login,header>.btn{font-size:14.5px}header .login{padding-inline:7px}header .login.signup{padding-inline:12px}header>.btn{padding-inline:12px}}
 @media(max-width:330px){footer a[href^=mailto]{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%}footer a.ico[href^=mailto]{font-size:14px}}
 header .login,header .login.signup{background:#fff;border-color:#fff;color:var(--g)}header .login:hover,header .login.signup:hover{background:var(--sky);border-color:var(--sky);color:var(--g)}
 @media(min-width:1101px){header .login{padding-inline:14px}header .login+.login.signup{margin-left:-4px}}
+@media(max-width:760px){.report header #nav,#pdfTop{display:none!important}header .login.signup,header .login.signup:hover{background:var(--y);border-color:var(--y)}}

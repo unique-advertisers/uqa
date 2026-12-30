@@ -5,21 +5,33 @@ const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduce
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /* Bark: one real Shih Tzu bark, "Tiny Dog Bark" by qubodup, freesound.org/s/813120 (Creative Commons 0). Loaded the first time it is needed. */
-let ac, sound = false, clip, busy = false, lastBark = -1e9;
+let ac, sound = false, raw, clip, busy = false, lastBark = -1e9;
+const getRaw = () => raw ||= fetch('kukur/bark.mp3').then(r => { if (!r.ok) throw Error('bark'); return r.arrayBuffer(); }).catch(e => { raw = null; throw e; });
+addEventListener('load', () => setTimeout(() => getRaw().catch(() => {}), 1200)); // 7 KB, fetched early so the first bark is not late
+const GAP = .6; // seconds between the two barks of a tap
+// Gets the sound ready, starts it, and answers with how many milliseconds until it is heard. The mouth waits for that.
 const woof = async loud => {
-  if (busy || (!loud && performance.now() - lastBark < 15000)) return; // never cut a bark off; on his own he waits 15 seconds
-  busy = true; lastBark = performance.now(); setTimeout(() => { busy = false; }, loud ? 1100 : 600);
   if (!ac) ac = new (window.AudioContext || webkitAudioContext)(); const ready = ac.resume();
-  if (!clip) clip = fetch('kukur/bark.mp3').then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no)));
-  const b = await clip; await ready;
+  clip ||= getRaw().then(b => new Promise((ok, no) => ac.decodeAudioData(b.slice(0), ok, no))).catch(e => { clip = null; throw e; });
+  let late = false; const b = await Promise.race([Promise.all([clip, ready]).then(x => x[0]), new Promise((_, no) => setTimeout(() => { late = true; no(Error('late')); }, 800))]); if (late) return 0;
   const g = ac.createGain(), t = ac.currentTime + .05; g.gain.value = loud ? .5 : .25; g.connect(ac.destination); // .05: a moment for the speaker to wake, so the start is not clipped
-  for (const wait of loud ? [0, .6] : [0]) { const n = ac.createBufferSource(); n.buffer = b; n.connect(g); n.start(t + wait); } // a tap gives two unhurried barks
+  for (const wait of loud ? [0, GAP] : [0]) { const n = ac.createBufferSource(); n.buffer = b; n.connect(g); n.start(t + wait); } // a tap gives two unhurried barks
+  return 50 + Math.min(.3, ac.outputLatency || ac.baseLatency || 0) * 1000;
 };
+// How wide the mouth is, 0 to 1: it snaps open with each bark and closes as the sound fades
+let mouthAt = -1e9, times = 1; window.kukurMouth = () => { const b = (performance.now() - mouthAt) / 1000; let m = 0; for (let k = 0; k < times; k++) { const u = (b - k * GAP) / .3; if (u > 0 && u < 1) m = Math.sin(Math.PI * Math.sqrt(u)); } return m; };
+window.kukurBarking = () => performance.now() - mouthAt < (times - 1) * GAP * 1000 + 380;
 const W = $('walker'); let barkT;
-const bark = loud => {
-  W.classList.add('bark'); clearTimeout(barkT); barkT = setTimeout(() => W.classList.remove('bark'), 900);
+const show = n => {
+  mouthAt = performance.now(); times = n; const ms = (n - 1) * GAP * 1000 + 380;
+  W.classList.add('bark'); clearTimeout(barkT); barkT = setTimeout(() => W.classList.remove('bark'), Math.max(ms, 650));
   dispatchEvent(new Event('kukur-bark')); $('burst')?.classList.add('on'); setTimeout(() => $('burst')?.classList.remove('on'), 650);
-  if (loud || sound) woof(loud).catch(() => { clip = null; });
+};
+const bark = async loud => {
+  if (busy) return; if (!loud && !sound) return show(2);
+  if (!loud && performance.now() - lastBark < 15000) return; // never cut a bark off, and never move the mouth without its sound; on his own he waits 15 seconds
+  busy = true; lastBark = performance.now(); let wait = 0; try { wait = await woof(loud); } catch {}
+  setTimeout(() => show(loud ? 2 : 1), wait); setTimeout(() => { busy = false; }, wait + (loud ? 1100 : 600));
 };
 addEventListener('kukur-caught', () => bark(false));
 for (const id of ['walker', 'heroBark', 'hero3d', 'studio']) $(id)?.addEventListener('click', () => bark(true));
@@ -34,7 +46,7 @@ const line = h => { const r = document.createRange(); r.selectNodeContents(h); c
 let pic; const paintWalker = t => { // swap the drawn dog for the 3D one when it is ready
   const s = window.kukurSprites; if (!s) return;
   if (!pic) { pic = document.createElement('canvas'); pic.width = pic.height = 260; W.querySelector('svg').replaceWith(pic); W.classList.add('real'); }
-  const barking = W.classList.contains('bark'), f = barking ? s.bark[Math.floor(t / 110) % 2] : s.walk[still || hop ? 4 : Math.floor(t / 31) % 24], q = pic.getContext('2d');
+  const barking = W.classList.contains('bark'), f = barking ? s.bark[window.kukurMouth() > .35 ? 1 : 0] : s.walk[still || hop ? 4 : Math.floor(t / 31) % 24], q = pic.getContext('2d');
   q.clearRect(0, 0, 260, 260); q.drawImage(f, 0, 0);
 };
 const step = t => {
