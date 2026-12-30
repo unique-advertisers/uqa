@@ -130,7 +130,7 @@ show();
 /* Ticker (home page) */
 if ($('tick')) {
 const paw = '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="6" ry="5"/><circle cx="4.5" cy="10" r="2.6"/><circle cx="9.5" cy="5.5" r="2.6"/><circle cx="14.5" cy="5.5" r="2.6"/><circle cx="19.5" cy="10" r="2.6"/></svg>';
-$('tick').innerHTML = Array(4).fill(['Bikes', 'Autos', 'AI avatars', 'Bhow bhow!', 'Shop counters', 'Cabs', 'Festival offers', 'QR tracking'].map(w => `<span>${w}</span>${paw}`).join('')).join('');
+$('tick').innerHTML = Array(4).fill(['Bikes', 'Autos', 'AI avatars', 'Bhow bhow!', 'Shop counters', 'Cabs', 'Festival offers', 'QR ads'].map(w => `<span>${w}</span>${paw}`).join('')).join('');
 }
 
 /* Estimator (home page): campaign size only, never a price */

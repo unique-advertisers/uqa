@@ -12,7 +12,7 @@ const K = [
   [/shop|store|kirana|ration|rasan|salon|cafe|restaurant|gym|dukan/i, 'For a local shop, start with a counter QR card and bikes that loop around your neighbourhood.', 'shops'],
   [/costume|crowd|walk(ing)? (avatar|mascot)|street avatar|avatars? (in|on) (the )?street/i, 'Your avatar can walk through busy public places wearing your QR code. We provide the people and the costume, and go only where we have permission.', 'street'],
   [/avatar|influencer|mascot|character|video|reel|social/i, 'We can use me, create an original character, or make an avatar of a real person with their written consent.', 'avatars'],
-  [/track|qr|scan|result|report|roi/i, 'Each channel gets its own QR code. Open “View my advertisement” to see charts of what each one brings, and save a free PDF report.', 'track'],
+  [/track|qr|scan|result|report|roi/i, 'Each ad has its own QR code and coupon code. We count the coupons used, not the scans, and share the numbers with you every week.'],
   [/festival|diwali|holi|ugadi|sankranti|occasion/i, 'Festival campaigns get a themed design and their own coupon. Tick “Add a festival theme” in the estimator.', 'estimate'],
   [/permission|legal|allowed|rto/i, 'Outdoor ads need the right permissions first, so we check that before anything goes on the road.'],
   [/bike|auto|cab|rickshaw|vehicle/i, 'Your ad can go on bikes, autos and cabs. Bikes suit one neighbourhood, and autos cover more of the city.', 'estimate'],
@@ -39,7 +39,7 @@ const ask = async q => {
   prepared(q); dispatchEvent(new Event('kukur-answered')); waiting = false;
 };
 say(CHAT_URL ? 'Bhow! I am Kukur, UQA’s AI guide. Ask me about advertising with us. I can make mistakes, so please confirm details with the team. Questions are processed by Cloudflare, so do not share private information.' : 'Bhow! I am Kukur, UQA’s guide. I give quick prepared answers about advertising with us.');
-$('quick').innerHTML = ['I have a shop', 'I run a startup', 'How does tracking work?', 'What will it cost?'].map(q => `<button type="button">${q}</button>`).join('');
+$('quick').innerHTML = ['I have a shop', 'I run a startup', 'How will I see results?', 'What will it cost?'].map(q => `<button type="button">${q}</button>`).join('');
 $('quick').onclick = e => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); };
 $('cForm').onsubmit = e => { e.preventDefault(); const v = $('cIn').value.trim(); if (v && !waiting) { $('cIn').value = ''; ask(v); } };
 const box = $('chat'), touch = matchMedia('(hover:none) and (pointer:coarse)').matches;
