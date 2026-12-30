@@ -1,4 +1,4 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>UQA</title>
-<script>/* The login page passes through here so the website can show the visitor's first letter. It is only a label: the real login check always happens on the login server. */
-{ const l = decodeURIComponent(location.hash.slice(1)); try { if (l === 'out') localStorage.removeItem('uqa-me'); else if (/^[\p{L}\p{N}]$/u.test(l)) localStorage.setItem('uqa-me', JSON.stringify({ l, t: Date.now() })); } catch {}
+<script>/* The login page passes through here so the website can show the visitor's Kukur avatar (a number from 0 to 24). It is only a label: the real login check always happens on the login server. */
+{ const l = decodeURIComponent(location.hash.slice(1)); try { if (l === 'out') localStorage.removeItem('uqa-me'); else if (/^\d{1,2}$/.test(l)) localStorage.setItem('uqa-me', JSON.stringify({ l, t: Date.now() })); } catch {}
 location.replace(location.hostname === 'localhost' ? 'http://localhost:8791/account' : 'https://uqa.uqa-chat.workers.dev/account'); }</script></head><body></body></html>

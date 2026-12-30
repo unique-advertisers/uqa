@@ -10,15 +10,15 @@
   };
   /* Login lives on Cloudflare, because GitHub can only show pages */
   const CLOUD = 'https://uqa.uqa-chat.workers.dev', here = location.origin === CLOUD, LOGIN = here ? 'account.html' : CLOUD + '/account', SIGNUP = LOGIN + '#signup', PRIVACY = here ? 'privacy.html' : CLOUD + '/privacy';
-  /* The first letter of a logged-in visitor, kept for 30 days like the login itself. It is only a label, not a key */
-  const letter = () => { try { const m = JSON.parse(localStorage.getItem('uqa-me')); return m && typeof m.l === 'string' && Date.now() - m.t < 30 * 864e5 ? [...m.l][0] || '' : ''; } catch { return ''; } }, me = letter();
-  addEventListener('pageshow', e => { if (e.persisted && letter() !== me) location.reload(); }); // coming back with the Back button after logging in or out
+  /* The Kukur avatar of a logged-in visitor: a number from 0 to 24 (5 outfits x 5 colours), kept for 30 days like the login itself. It is only a label, not a key */
+  const avatar = () => { try { const m = JSON.parse(localStorage.getItem('uqa-me')); return m && typeof m.l === 'string' && Date.now() - m.t < 30 * 864e5 && m.l ? (/^\d+$/.test(m.l) ? +m.l : m.l.codePointAt(0)) % 25 : -1; } catch { return -1; } }, me = avatar(), known = me >= 0;
+  addEventListener('pageshow', e => { if (e.persisted && avatar() !== me) location.reload(); }); // coming back with the Back button after logging in or out
   const LIST = [
     ['Home', 'index.html', 'home'],
     ['About UQA', 'about', [['What we are', 'index.html#are', 'id'], ['What we do', 'index.html#do', 'horn'], ['Our 4 ad channels', 'index.html#channels', 'four'], ['What we give you', 'index.html#give', 'gift'], ['Why choose UQA', 'index.html#why', 'star'], ['How it works', 'index.html#how', 'steps'], ['Paper and cloth ads', 'index.html#eco', 'leaf']]],
     ['Who we help', 'people', [['All business sizes', 'who-we-help.html', 'people'], ['Local shops', 'who-we-help.html#shops', 'shop'], ['Startups', 'who-we-help.html#startups', 'rocket'], ['IT firms', 'who-we-help.html#it', 'code'], ['Big companies', 'who-we-help.html#big', 'city']]],
     ['Avatars', 'face', [['Create your own avatar', 'index.html#create', 'brush'], ['Dress Kukur', 'index.html#avatars', 'face'], ['Avatars in the street', 'index.html#street', 'walk']]],
-    ['My advertisement', 'report.html', 'chart'], ['Questions', 'questions.html', 'ask'], ['Contact', 'index.html#contact-us', 'phone'], ...(me ? [['My account', LOGIN, 'id']] : [['Log in', LOGIN, 'id'], ['Sign up free', SIGNUP, 'star']])
+    ['My advertisement', 'report.html', 'chart'], ['Questions', 'questions.html', 'ask'], ['Contact', 'index.html#contact-us', 'phone'], ...(known ? [['My account', LOGIN, 'id']] : [['Log in', LOGIN, 'id'], ['Sign up free', SIGNUP, 'star']])
   ];
   const page = location.pathname.split('/').pop().replace(/(\.html)?$/, '.html').replace(/^\.html$/, 'index.html'), root = document.documentElement, btn = document.getElementById('menuBtn');
   const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -34,14 +34,14 @@
   document.querySelector('header').append(row);
 
   /* Small icons on the links at the bottom of every page */
-  { const f = document.querySelector('footer .links') || document.querySelector('footer .small'); if (f && !f.querySelector('a[href^="account"]')) for (const [t, h] of [[me ? 'My account' : 'Log in', LOGIN], ['Privacy', PRIVACY]]) { const a = document.createElement('a'); a.href = h; a.textContent = t; f.append(' ', a); } }
+  { const f = document.querySelector('footer .links') || document.querySelector('footer .small'); if (f && !f.querySelector('a[href^="account"]')) for (const [t, h] of [[known ? 'My account' : 'Log in', LOGIN], ['Privacy', PRIVACY]]) { const a = document.createElement('a'); a.href = h; a.textContent = t; f.append(' ', a); } }
   const FOOT = { 'index.html': 'home', 'who-we-help.html': 'people', 'report.html': 'chart', 'questions.html': 'ask', 'account.html': 'id', 'privacy.html': 'lock' };
   document.querySelectorAll('footer a').forEach(a => { const h = a.getAttribute('href'), n = h.startsWith('tel:') ? 'phone' : h.startsWith('mailto:') ? 'mail' : FOOT[h] || (h === LOGIN ? 'id' : h === PRIVACY ? 'lock' : ''); if (n) { a.classList.add('ico'); a.insertAdjacentHTML('afterbegin', svg(n)); } });
 
-  /* Log in and Sign up in the header, or the visitor's first letter once they are logged in */
+  /* Log in and Sign up in the header, or the visitor's own Kukur once they are logged in */
   if (page !== 'account.html') {
     const make = (t, h, c) => { const a = document.createElement('a'); a.className = c; a.href = h; a.textContent = t; return a; }, b = document.querySelector('header > .btn') || row;
-    if (me) { const a = make(me.toUpperCase(), LOGIN, 'me'); a.title = 'My account'; a.setAttribute('aria-label', 'My account'); b.before(a); } else b.before(make('Log in', LOGIN, 'login'), make('Sign up', SIGNUP, 'login signup'));
+    if (known) { const a = make('', LOGIN, 'me c' + Math.floor(me / 5)), i = new Image(38, 38); i.src = `kukur/me${me % 5}.webp`; i.alt = ''; a.append(i); a.title = 'My account'; a.setAttribute('aria-label', 'My account'); b.before(a); } else b.before(make('Log in', LOGIN, 'login'), make('Sign up', SIGNUP, 'login signup'));
   }
   { const on = row.querySelector('[aria-current]'); if (on) row.scrollLeft = on.offsetLeft - 16; }
 
