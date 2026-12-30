@@ -42,3 +42,9 @@ header .login,header .login.signup{background:#fff;border-color:#fff;color:var(-
 @media(max-width:760px){.report header #nav,#pdfTop{display:none!important}header .login.signup,header .login.signup:hover{background:var(--y);border-color:var(--y)}}
 /* logged in: the visitor's own Kukur in a ring */
 header .me{--c:#ffd766;flex:none;display:grid;place-items:center;width:48px;height:48px;margin-left:auto;border:3px solid transparent;border-radius:50%;background:linear-gradient(var(--c),var(--c)) padding-box,linear-gradient(45deg,#2f6bff,#a9a4ff) border-box}header .me img{display:block;width:42px;height:42px}header .me.c1{--c:#a9dcff}header .me.c2{--c:#b6ecc6}header .me.c3{--c:#ffc9dc}header .me.c4{--c:#d9ccff}header .me:hover{filter:brightness(1.08)}@media print{header .me{display:none}}
+/* the slogan: Kannada words first, plain English under them */
+.slogan b{display:block;text-wrap:balance;color:var(--y);font-size:1.2em;line-height:1.25}.slogan span{display:block;font-size:.9em;opacity:.9}.hero .copy .slogan{margin-top:12px}
+/* laptops and tablets: keep the headline block clear of the big BENGALURU letters */
+@media(min-width:761px) and (max-width:1100px),(min-width:761px) and (max-height:820px){.hero .copy .slogan{margin-top:8px}.hero .copy .slogan span{display:none}.hero .copy p{margin-top:12px}}
+@media(min-width:761px) and (max-width:1000px){.hero .copy .slogan b{font-size:1em;white-space:nowrap}}
+@media(min-width:1101px) and (max-height:739px){.hero{min-height:740px}}
