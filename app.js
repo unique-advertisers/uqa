@@ -1,6 +1,5 @@
 // Add your public contact details here. Leave blank to hide the button.
 const CONTACT = { whatsapp: '', phone: '+917518987201', email: 'uniquequalityadvertisers@gmail.com' }; // whatsapp: country code and number, digits only
-const CHAT_URL = 'https://uqa-kukur.uqa-chat.workers.dev/'; // Kukur's free AI chat server; blank uses prepared answers only
 {
 const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -10,8 +9,8 @@ let ac, sound = false, clip, busy = false, lastBark = -1e9;
 const woof = async loud => {
   if (busy || (!loud && performance.now() - lastBark < 15000)) return; // never cut a bark off; on his own he waits 15 seconds
   busy = true; lastBark = performance.now(); setTimeout(() => { busy = false; }, loud ? 1100 : 600);
-  ac ??= new (window.AudioContext || webkitAudioContext)(); const ready = ac.resume();
-  clip ??= fetch('kukur/bark.mp3').then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no)));
+  if (!ac) ac = new (window.AudioContext || webkitAudioContext)(); const ready = ac.resume();
+  if (!clip) clip = fetch('kukur/bark.mp3').then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no)));
   const b = await clip; await ready;
   const g = ac.createGain(), t = ac.currentTime + .05; g.gain.value = loud ? .5 : .25; g.connect(ac.destination); // .05: a moment for the speaker to wake, so the start is not clipped
   for (const wait of loud ? [0, .6] : [0]) { const n = ac.createBufferSource(); n.buffer = b; n.connect(g); n.start(t + wait); } // a tap gives two unhurried barks
@@ -30,7 +29,6 @@ setInterval(() => { const now = performance.now(); if (document.hidden || still 
 
 /* Kukur walks along the first line of whichever heading is in view. */
 const heads = [...document.querySelectorAll('[data-walk]')];
-window.gsap?.ticker.lagSmoothing(0);
 let cur = null, x = 0, dir = 1, last = 0, hop = false; const pos = { x: 0, y: 0 };
 const line = h => { const r = document.createRange(); r.selectNodeContents(h); const b = r.getClientRects()[0]; return b && { l: b.left, r: b.right, y: h.getBoundingClientRect().top + scrollY - W.offsetHeight + parseFloat(getComputedStyle(h).fontSize) * .14 }; };
 let pic; const paintWalker = t => { // swap the drawn dog for the 3D one when it is ready
@@ -48,12 +46,13 @@ const step = t => {
     const L = line(best), w = W.offsetWidth, max = Math.max(L.l, L.r - w);
     if (best !== cur) {
       const first = !cur; cur = best; x = L.l; dir = 1; W.style.visibility = 'visible';
-      if (first || still || !window.gsap) { pos.x = x; pos.y = L.y; }
-      else { hop = true; gsap.killTweensOf(pos); if (Math.abs(pos.y - L.y) > 400) { pos.x = x; pos.y = L.y - 110; } gsap.to(pos, { x, duration: .7, ease: 'none' }); gsap.to(pos, { y: L.y, duration: .7, ease: 'back.out(1.6)', onComplete: () => hop = false }); }
+      if (first || still) { pos.x = x; pos.y = L.y; }
+      else { if (Math.abs(pos.y - L.y) > 400) { pos.x = x; pos.y = L.y - 110; } hop = { k: 0, x: pos.x, y: pos.y, tx: x, ty: L.y }; }
     }
     if (!hop) { if (!still && !W.classList.contains('bark')) { x += dir * 62 * dt; if (x >= max) { x = max; dir = -1; } if (x <= L.l) { x = L.l; dir = 1; } } pos.x = x; pos.y = L.y; }
     W.classList.toggle('left', dir < 0);
   }
+  if (hop) { hop.k = Math.min(1, hop.k + dt / .7); const u = hop.k - 1; pos.x = hop.x + (hop.tx - hop.x) * hop.k; pos.y = hop.y + (hop.ty - hop.y) * (1 + 2.6 * u ** 3 + 1.6 * u * u); if (hop.k === 1) hop = false; } // a small jump that lands softly
   W.classList.toggle('walk', !still && !W.classList.contains('bark'));
   W.style.transform = `translate(${pos.x}px,${pos.y}px)`;
   requestAnimationFrame(step);
@@ -91,7 +90,7 @@ const H = {
 let fid = 0;
 const face = (a, h, bare) => { const [n, c, back, front] = A[a], k = 'f' + fid++, w = a === 'owl' ? 22 : 16;
   const eye = (x, s) => `<g transform="translate(${x} 94)"><ellipse rx="${w}" ry="${w + 4}" fill="#fff" stroke="#16233f" stroke-width="3"/><ellipse cx="${s}" cy="1" rx="11" ry="15" fill="url(#${k}i)"/><ellipse cx="${s}" cy="2" rx="5" ry="8" fill="#0d1428"/><circle cx="${s + 4}" cy="-6" r="4.5" fill="#fff"/><circle cx="${s - 4}" cy="8" r="2.2" fill="#fff"/><path d="M${-w - 3} ${-w * .55}Q0 ${-w - 14} ${w + 3} ${-w * .55}" fill="none" stroke="#16233f" stroke-width="6" stroke-linecap="round"/></g>`;
-  return `<svg ${bare || 'class="face"'} viewBox="0 0 200 200" role="img" aria-label="${n} the ${H[h][0]}"><defs><linearGradient id="${k}i" x2="0" y2="1"><stop stop-color="#123a8a"/><stop offset="1" stop-color="#59c3f0"/></linearGradient><clipPath id="${k}c"><circle cx="100" cy="104" r="58"/></clipPath></defs>${bare ? '' : '<circle cx="100" cy="100" r="96" fill="#bfe6ee"/><path d="M4 100a96 96 0 0 0 192 0L100 128Z" fill="#8fcfe0"/>'}<g stroke="#16233f" stroke-width="4" stroke-linejoin="round">${back.replaceAll('C', c)}<circle cx="100" cy="104" r="58" fill="${c}"/></g><path clip-path="url(#${k}c)" d="M150 30Q178 120 60 164L170 180Z" fill="#16233f" opacity=".22"/><path d="M58 78q8-18 24-24" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/>${eye(77, 2)}${eye(123, -2)}${front}<g stroke="#16233f" stroke-width="3" stroke-linejoin="round">${H[h][1]}</g></svg>`; };
+  return `<svg ${bare || 'class="face"'} viewBox="0 0 200 200" role="img" aria-label="${n} the ${H[h][0]}"><defs><linearGradient id="${k}i" x2="0" y2="1"><stop stop-color="#123a8a"/><stop offset="1" stop-color="#59c3f0"/></linearGradient><clipPath id="${k}c"><circle cx="100" cy="104" r="58"/></clipPath></defs>${bare ? '' : '<circle cx="100" cy="100" r="96" fill="#bfe6ee"/><path d="M4 100a96 96 0 0 0 192 0L100 128Z" fill="#8fcfe0"/>'}<g stroke="#16233f" stroke-width="4" stroke-linejoin="round">${back.split('C').join(c)}<circle cx="100" cy="104" r="58" fill="${c}"/></g><path clip-path="url(#${k}c)" d="M150 30Q178 120 60 164L170 180Z" fill="#16233f" opacity=".22"/><path d="M58 78q8-18 24-24" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/>${eye(77, 2)}${eye(123, -2)}${front}<g stroke="#16233f" stroke-width="3" stroke-linejoin="round">${H[h][1]}</g></svg>`; };
 /* Create your own avatar, and see it in the street */
 let mine = '';
 if ($('gFace')) {
@@ -160,47 +159,7 @@ $('est').addEventListener('input', est); $('est').addEventListener('submit', e =
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(brief); $('copied').textContent = 'Brief copied.'; } catch { $('copied').textContent = 'Your browser blocked copying. Select the text above instead.'; } };
 }
 
-/* AI Chat Bot - Kukur: matches questions to prepared answers. No account or key needed. */
-const K = [
-  [/price|cost|rate|charge|budget|cheap|kitna|paisa|₹|rs\b/i, 'Every campaign is quoted separately. Use the estimator to see the likely size of your plan, and we confirm the cost after we understand your brief.', 'estimate'],
-  [/startup|launch|app\b/i, 'For a startup, I would pick one area and one launch day: bikes in the morning, a founder avatar video, then a city hunt.', 'startups'],
-  [/\bit\b.*(firm|compan)|tech|software|hiring|hire|engineer/i, 'For IT firms, autos near tech parks and an expert avatar on LinkedIn work well together.', 'it'],
-  [/big|enterprise|large|corporate|brand/i, 'Big companies can run a city takeover, own a new mascot, and test two messages in two areas.', 'big'],
-  [/\b(eco|bio\w*|green|earth|environment\w*|sustainab\w*|plastic|seed|cloth|cotton)\b/i, 'For earth-friendly ads, pick seed-paper coupons people can plant, cotton banners in place of plastic flex, or reusable cloth bags with your name. Our goal is biodegradable material for every printed ad, and we tell you what yours is printed on before you book.', 'eco'],
-  [/shop|store|kirana|ration|rasan|salon|cafe|restaurant|gym|dukan/i, 'For a local shop, start with a counter QR card and bikes that loop around your neighbourhood.', 'shops'],
-  [/costume|crowd|walk(ing)? (avatar|mascot)|street avatar|avatars? (in|on) (the )?street/i, 'Your avatar can walk through busy public places wearing your QR code. We provide the people and the costume, and go only where we have permission.', 'street'],
-  [/avatar|influencer|mascot|character|video|reel|social/i, 'We can use me, create an original character, or make an avatar of a real person with their written consent.', 'avatars'],
-  [/track|qr|scan|result|report|roi/i, 'Each channel gets its own QR code. Open “View my advertisement” to see charts of what each one brings, and save a free PDF report.', 'track'],
-  [/festival|diwali|holi|ugadi|sankranti|occasion/i, 'Festival campaigns get a themed design and their own coupon. Tick “Add a festival theme” in the estimator.', 'estimate'],
-  [/permission|legal|allowed|rto/i, 'Outdoor ads need the right permissions first, so we check that before anything goes on the road.'],
-  [/bike|auto|cab|rickshaw|vehicle/i, 'Your ad can go on bikes, autos and cabs. Bikes suit one neighbourhood, and autos cover more of the city.', 'estimate'],
-  [/contact|call|phone|email|whatsapp|talk/i, 'Call +91 75189 87201 or email uniquequalityadvertisers@gmail.com. You can also send your brief from the estimator.', 'contact-us'],
-  [/kukur|dog|bark|bhow|who are you/i, 'I am Kukur. My name is the Bhojpuri word for dog. Bhow bhow!'],
-  [/^(hi|hello|hey|namaste|namaskara)\b/i, 'Bhow! What kind of business do you have: a shop, a startup, an IT firm or a big company?']];
-const PAGE = { shops: 'who-we-help.html#shops', startups: 'who-we-help.html#startups', it: 'who-we-help.html#it', big: 'who-we-help.html#big', track: 'report.html' }; // sections that live on other pages
-const say = (t, me, to) => { const p = document.createElement('p'); p.textContent = t; if (me) p.className = 'me'; if (to) { const a = document.createElement('a'); a.href = $(to) ? '#' + to : PAGE[to] || 'index.html#' + to; a.textContent = 'Show me'; p.append(' ', a); } $('log').append(p); $('log').scrollTop = 1e6; };
-const prepared = q => { const k = K.find(k => k[0].test(q)); k ? say(k[1], false, k[2]) : say('I do not have an answer for that yet. Call +91 75189 87201 or email uniquequalityadvertisers@gmail.com and the team will help.', false, 'contact-us'); };
-const past = []; let waiting = false;
-const ask = async q => {
-  if (waiting) return; waiting = true; say(q, true); past.push({ role: 'user', content: q });
-  if (!CHAT_URL) await new Promise(r => setTimeout(r, 350));
-  else {
-    const dots = document.createElement('p'); dots.textContent = 'Kukur is thinking…'; $('log').append(dots); $('log').scrollTop = 1e6;
-    try {
-      const res = await fetch(CHAT_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: past.slice(-6) }), signal: AbortSignal.timeout(12000) });
-      if (!res.ok) throw new Error(res.status);
-      const { reply } = await res.json(); if (!reply) throw new Error('empty');
-      dots.remove(); say(reply); past.push({ role: 'assistant', content: reply }); bark(false); waiting = false; return;
-    } catch { dots.remove(); past.pop(); }
-  }
-  prepared(q); bark(false); waiting = false;
-};
-say(CHAT_URL ? 'Bhow! I am Kukur, UQA’s AI guide. Ask me about advertising with us. I can make mistakes, so please confirm details with the team. Questions are processed by Cloudflare, so do not share private information.' : 'Bhow! I am Kukur, UQA’s guide. I give quick prepared answers about advertising with us.');
-$('quick').innerHTML = ['I have a shop', 'I run a startup', 'How does tracking work?', 'What will it cost?'].map(q => `<button type="button">${q}</button>`).join('');
-$('quick').onclick = e => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); };
-$('cForm').onsubmit = e => { e.preventDefault(); const v = $('cIn').value.trim(); if (v && !waiting) { $('cIn').value = ''; ask(v); } };
-const open = o => { $('chat').hidden = !o; $('chatBtn').setAttribute('aria-expanded', o); (o ? $('cIn') : $('chatBtn')).focus(); };
-$('chatBtn').onclick = () => open($('chat').hidden); $('chatX').onclick = () => open(false); addEventListener('keydown', e => { if (e.key === 'Escape' && !$('chat').hidden) open(false); });
+addEventListener('kukur-answered', () => bark(false)); // chat.js: Kukur has replied
 }
 
 /* Show which part of the page you are in */

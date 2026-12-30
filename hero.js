@@ -2,21 +2,24 @@
 const $ = i => document.getElementById(i), el = $('hero3d'), hero = $('top'), offer = $('offer'), eve = hero.querySelector('.eve'), still = matchMedia('(prefers-reduced-motion:reduce)').matches, lite = innerWidth < 760 || navigator.connection?.saveData;
 const DIR = 'kukur/', V = '?v=1', NY = 19, NP = 5, SY = .094, SP = .17, GX = 48, GY = 36, NV = (GX + 1) * (GY + 1), TAN = 1.12 / 9, HEAD = [.1, 0, .78, .58];
 const hn = (j, i) => `h${j}-${String(i).padStart(2, '0')}`, two = i => String(i).padStart(2, '0'), lim = (a, v, b) => Math.max(a, Math.min(b, v));
-let c = document.createElement('canvas'), W = 1, H = 1, D = 1, S = 1, X = 0, Y = 0, OX = 0, OY = 0, on = true, gl, flat = null; el.append(c);
+let c = document.createElement('canvas'), W = 1, H = 1, D = 1, S = 1, X = 0, Y = 0, OX = 0, OY = 0, on = true, gl, flat = null; el.append(c); const img = $('still3d'); // the plain picture: there from the start, and whenever the moving one cannot run
 // BENGALURU stays readable: whole when it clears his head, otherwise parted around him
 const wd = hero.querySelector('.word'), [wa, wb] = wd.children, word = wide => {
   wd.classList.remove('split'); wd.style.fontSize = ''; if (!wide || wd.offsetTop + wd.offsetHeight * .9 < Y + S * .02) return;
   const px = parseFloat(getComputedStyle(wd).fontSize), l = X + S * .19, r = X + S * .85, pad = W * .02, f = Math.min(px, px * (l - pad) / wa.offsetWidth, px * (W - r - pad) / wb.offsetWidth);
   wd.style.fontSize = f + 'px'; wd.style.setProperty('--l', W - l + 'px'); wd.style.setProperty('--r', r + 'px'); wd.classList.add('split');
 };
-const fit = () => { W = el.clientWidth; H = el.clientHeight; OX = el.offsetLeft; OY = el.offsetTop; D = Math.min(devicePixelRatio || 1, 2); c.width = W * D; c.height = H * D; const wide = W > 760, top = wide ? 74 : 0; S = Math.min((H - top) / 1.135, wide ? W * .62 : W * 1.02); X = W * (wide ? (W < 1000 ? .6 : .555) : .5) - S / 2; Y = H - S * 1.165; hero.style.setProperty('--cx', X + S / 2 + 'px'); word(wide); if (flat) flat(); else if (hero.classList.contains('ready')) draw(); };
+const fit = () => { W = el.clientWidth; H = el.clientHeight; OX = el.offsetLeft; OY = el.offsetTop; D = Math.min(devicePixelRatio || 1, 2); c.width = W * D; c.height = H * D; const wide = W > 760, top = wide ? 74 : 0; S = Math.min((H - top) / 1.135, wide ? W * .62 : W * 1.02); X = W * (wide ? (W < 1000 ? .6 : .555) : .5) - S / 2; Y = H - S * 1.165; hero.style.setProperty('--cx', X + S / 2 + 'px'); if (img) Object.assign(img.style, { left: X - S * .36 + 'px', top: Y + 'px', bottom: 'auto', width: S * 1.72 + 'px', height: 'auto', transform: 'none' }); word(wide); if (flat) flat(); else if (hero.classList.contains('ready')) draw(); };
 
 /* Pictures: the small files stay in memory, and only those near the current angle are kept unpacked. */
 const files = {}, tex = {}, busy = {}, queue = [], KEEP = lite ? 26 : 44, fixed = n => !/^[hb]\d/.test(n) || n === 'h2-09';
-const file = n => files[n] ??= fetch(DIR + n + '.webp' + V).then(r => { if (!r.ok) throw new Error('Picture missing: ' + n); return r.blob(); }).then(b => { files[n].blob = b; return b; });
-const unpack = n => { if (tex[n]) { tex[n].used = performance.now(); return; } const b = files[n]?.blob; if (!b || busy[n]) return; return busy[n] = createImageBitmap(b, { premultiplyAlpha: 'premultiply' }).then(i => { queue.push([n, i]); }).catch(e => console.warn(e.message)); };
-const upload = () => { const q = queue.shift(); if (!q) return; const [n, i] = q, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); i.close(); gl.generateMipmap(gl.TEXTURE_2D);
-  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); tex[n] = { t, used: performance.now() }; delete busy[n];
+const get = (u, tries = 2) => fetch(u).then(r => { if (!r.ok) throw new Error('Missing: ' + u); return r; }).catch(e => { if (!tries) throw e; return new Promise(r => setTimeout(r, 900)).then(() => get(u, tries - 1)); }); // a weak signal gets two more tries
+const file = n => files[n] || (files[n] = get(DIR + n + '.webp' + V).then(r => r.blob()).then(b => { files[n].blob = b; return b; }));
+const plain = b => new Promise((ok, no) => { const i = new Image(), u = URL.createObjectURL(b); i.close = () => URL.revokeObjectURL(u); i.onload = () => ok(i); i.onerror = () => no(new Error('Picture could not be opened')); i.src = u; });
+const bitmap = async b => { try { return await createImageBitmap(b, { premultiplyAlpha: 'premultiply' }); } catch { return plain(b); } }; // older phones open pictures the ordinary way
+const unpack = n => { if (tex[n]) { tex[n].used = performance.now(); return; } const b = files[n]?.blob; if (!b || busy[n]) return; return busy[n] = bitmap(b).then(i => { queue.push([n, i]); }).catch(e => console.warn(e.message)); };
+const upload = () => { const q = queue.shift(); if (!q) return; const [n, i] = q, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); gl.generateMipmap(gl.TEXTURE_2D);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); tex[n] = { t, used: performance.now() }; delete busy[n]; i.close();
   const old = Object.keys(tex).filter(k => !fixed(k)); if (old.length > KEEP) { const k = old.reduce((a, b) => tex[a].used < tex[b].used ? a : b); gl.deleteTexture(tex[k].t); delete tex[k]; } };
 
 /* Drawing: every picture is a fine grid. For the head, each grid point has a depth, so it can be turned like the solid thing it shows. */
@@ -68,16 +71,20 @@ function frame(now) {
   const v = Math.abs(dy) < 60 ? '' : dy < 0 ? 'Up' : 'Down', u = Math.abs(dx) < 60 ? '' : dx < 0 ? 'left' : 'right', say = now - cool < 1500 ? 'Got it!' : v && u ? `${v} ${u}` : v || (u ? u[0].toUpperCase() + u.slice(1) : 'Right here'), mood = now - cool < 1500 ? 'Very proud' : paused ? 'Resting' : dist < 130 ? 'So close' : speed > 60 ? 'Excited' : 'Curious';
   if (say + mood !== shown) { shown = say + mood; $('wDir').textContent = say; $('wMood').textContent = mood; } const m = Math.max(Math.hypot(dx / W, dy / H) * 2, 1); $('wDot').setAttribute('transform', `translate(${dx / W * 2 / m * 38} ${dy / H * 2 / m * 38})`);
 }
-// If the smooth version cannot run, show him sitting still instead.
-const rest = async e => { console.warn('Kukur is shown still', e); const n = document.createElement('canvas'); c.replaceWith(n); c = n; const q = c.getContext('2d'), a = await Promise.all([['roof', -.36, .78, 1.72, .46], ['tail3', .05, .4, .35, .5], ['body', 0, .35, 1, .65], ['h2-09', ...HEAD]].map(async ([n, ...r]) => [await createImageBitmap(await file(n)), ...r]));
-  flat = () => { q.setTransform(D, 0, 0, D, 0, 0); q.imageSmoothingQuality = 'high'; for (const [i, x, y, w, h] of a) q.drawImage(i, X + x * S, Y + y * S, w * S, h * S); }; fit(); hero.classList.add('ready'); };
+// If the moving version cannot run, the plain picture stays, in the same place.
+const rest = e => { console.warn('Kukur is shown still', e); flat = () => {}; hero.classList.remove('ready'); fit(); };
+const watch = f => { if (window.ResizeObserver) new ResizeObserver(f).observe(el); else addEventListener('resize', f); };
 
 // first the resting picture, then the angles nearest to it, a few at a time
 const first = ['roof', 'body', 'tail3', hn(2, 9)];
-Promise.all([fetch(DIR + 'depth.bin' + V).then(r => { if (!r.ok) throw new Error('Depth missing'); return r.arrayBuffer(); }), ...first.map(file)]).then(async ([depth]) => {
-  start(new Uint8Array(depth)); c.addEventListener('webglcontextlost', () => rest('graphics were reset').catch(console.warn), { once: true }); new ResizeObserver(fit).observe(el); document.fonts?.ready.then(fit); new IntersectionObserver(e => on = e[0].isIntersecting).observe(el);
-  await Promise.all(first.map(unpack)); while (queue.length) upload(); cur = { i: 9, j: 2, n: hn(2, 9) }; fit(); draw(); hero.classList.add('ready'); performance.mark('kukur-ready'); requestAnimationFrame(frame);
+fit(); watch(fit);
+Promise.all([get(DIR + 'depth.bin' + V).then(r => r.arrayBuffer()), ...first.map(file)]).then(async ([depth]) => {
+  depth = new Uint8Array(depth); start(depth);
+  // phones take the graphics away when you switch apps: show the plain picture, then carry on when they come back
+  c.addEventListener('webglcontextlost', e => { e.preventDefault(); rest('graphics were reset'); });
+  c.addEventListener('webglcontextrestored', async () => { try { for (const o of [tex, busy]) for (const k in o) delete o[k]; queue.length = 0; old = null; start(depth); const keep = Object.keys(files).filter(n => fixed(n) && files[n].blob); await Promise.all(keep.map(unpack)); while (queue.length) upload(); cur = { i: 9, j: 2, n: hn(2, 9) }; mix = 1; flat = null; fit(); draw(); hero.classList.add('ready'); } catch (e) { rest(e); } }); document.fonts?.ready.then(fit); new IntersectionObserver(e => on = e[0].isIntersecting).observe(el);
+  await Promise.all(first.map(unpack)); while (queue.length) upload(); if (first.some(n => !tex[n])) throw new Error('Pictures could not be opened'); cur = { i: 9, j: 2, n: hn(2, 9) }; fit(); draw(); hero.classList.add('ready'); performance.mark('kukur-ready'); requestAnimationFrame(frame);
   const l = ['k1', 'k2', 'b09']; for (let i = 0; i < 7; i++) if (i !== 3) l.push('tail' + i); const g = [];
   for (let j = 0; j < NP; j++) for (let i = 0; i < NY; i++) if (!lite || (j % 2 === 0 && i % 2 === 1)) { const far = (i % 3 ? 4 : 0) + (j % 2 ? 3 : 0) + Math.abs(i - 9) / 9; g.push([far, hn(j, i)]); if (j === 2 && i !== 9) g.push([far + 6, 'b' + two(i)]); } l.push(...g.sort((a, b) => a[0] - b[0]).map(x => x[1]));
   const worker = async () => { while (l.length) { const n = l.shift(); await file(n).then(() => fixed(n) && unpack(n)).catch(e => console.warn(e.message)); } }; await Promise.all(Array.from({ length: 6 }, worker));
-}).catch(rest).catch(e => console.warn('Kukur could not be shown', e));
+}).catch(rest);

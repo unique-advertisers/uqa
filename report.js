@@ -155,7 +155,7 @@ const save = (blob, name) => { const a = document.createElement('a'); a.href = U
 const slug = s => s.normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'campaign';
 
 /* PDF, drawn as sharp shapes and text (A4) */
-let lib; const getLib = () => lib ??= new Promise((ok, no) => { const s = document.createElement('script'); [s.src, s.integrity] = JSPDF; s.crossOrigin = 'anonymous'; s.onload = () => ok(window.jspdf.jsPDF); s.onerror = () => { lib = null; no(); }; document.head.append(s); });
+let lib; const getLib = () => lib = lib || new Promise((ok, no) => { const s = document.createElement('script'); [s.src, s.integrity] = JSPDF; s.crossOrigin = 'anonymous'; s.onload = () => ok(window.jspdf.jsPDF); s.onerror = () => { lib = null; no(); }; document.head.append(s); });
 async function makePdf() {
   const P = await getLib(), v = view, d = new P({ unit: 'mm', format: 'a4' }), L = 16, R = 194; await document.fonts.ready;
   const text = (s, x, y, size = 10, o = {}) => { s = String(s).replace(/₹/g, 'Rs. ').replace(/[“”]/g, '"').replace(/…/g, '...').replace(/–/g, '-'); d.setFont('helvetica', o.b ? 'bold' : 'normal').setFontSize(size).setTextColor(o.c || INK);
